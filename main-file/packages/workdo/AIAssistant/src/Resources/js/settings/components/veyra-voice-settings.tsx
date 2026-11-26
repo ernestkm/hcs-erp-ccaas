@@ -17,6 +17,7 @@ interface ProviderOption {
 interface VeyraSettingsPayload {
     providers: {
         assistant: ProviderOption[];
+        speech: ProviderOption[];
         telephony: ProviderOption[];
     };
     settings: Record<string, string>;
@@ -39,6 +40,16 @@ const assistantFields = [
     { key: 'assistant_base_url', label: 'Base URL', placeholder: 'https://api.openai.com/v1' },
     { key: 'assistant_timeout', label: 'Timeout (seconds)', placeholder: '30' },
     { key: 'assistant_system_prompt', label: 'System prompt', placeholder: 'You are Veyra...', textarea: true },
+];
+
+const speechFields = [
+    { key: 'speech_api_key', label: 'Speech API key', placeholder: 'Leave blank to keep existing' },
+    { key: 'speech_base_url', label: 'Speech base URL', placeholder: 'https://api.openai.com/v1' },
+    { key: 'speech_stt_model', label: 'STT model', placeholder: 'whisper-1' },
+    { key: 'speech_tts_model', label: 'TTS model', placeholder: 'gpt-4o-mini-tts' },
+    { key: 'speech_voice', label: 'Voice', placeholder: 'alloy' },
+    { key: 'speech_output_format', label: 'Output format', placeholder: 'mp3' },
+    { key: 'speech_timeout', label: 'Speech timeout (seconds)', placeholder: '30' },
 ];
 
 const telephonyFieldsByProvider: Record<string, Array<{ key: string; label: string; placeholder: string }>> = {
@@ -186,6 +197,17 @@ export default function VeyraVoiceSettings({ auth }: VeyraVoiceSettingsProps) {
                 <CardContent className="grid gap-4 md:grid-cols-2">
                     {renderSelect('assistant_provider', 'Assistant provider', payload.providers.assistant)}
                     {assistantFields.map(renderField)}
+                </CardContent>
+            </Card>
+
+            <Card className="bg-[#F6F7FB] text-[#151632] dark:bg-card dark:text-foreground">
+                <CardHeader>
+                    <CardTitle>{t('Speech provider')}</CardTitle>
+                    <CardDescription>{t('Provider for the REST speech endpoints at voice-api.hostedservices.cloud.')}</CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4 md:grid-cols-2">
+                    {renderSelect('speech_provider', 'Speech provider', payload.providers.speech)}
+                    {speechFields.map(renderField)}
                 </CardContent>
             </Card>
 

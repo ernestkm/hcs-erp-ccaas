@@ -27,6 +27,10 @@ final class VeyraSettingsController extends Controller
                     ['value' => 'mock', 'label' => 'Mock (safe demo)'],
                     ['value' => 'openai-compatible', 'label' => 'OpenAI-compatible API'],
                 ],
+                'speech' => [
+                    ['value' => 'mock', 'label' => 'Mock speech (safe demo)'],
+                    ['value' => 'openai-compatible', 'label' => 'OpenAI-compatible speech API'],
+                ],
                 'telephony' => [
                     ['value' => 'mock', 'label' => 'Mock simulator'],
                     ['value' => 'fusionpbx', 'label' => 'FusionPBX (self-hosted)'],
@@ -37,6 +41,7 @@ final class VeyraSettingsController extends Controller
             'storedKeys' => VeyraSettings::STORED_KEYS,
             'maskedFields' => [
                 'assistant_api_key',
+                'speech_api_key',
                 'telephony_webhook_secret',
                 'fusionpbx_api_token',
                 'astpp_api_token',
@@ -59,6 +64,14 @@ final class VeyraSettingsController extends Controller
             'assistant_base_url' => ['sometimes', 'nullable', 'url', 'max:1000'],
             'assistant_timeout' => ['sometimes', 'integer', 'min:1', 'max:120'],
             'assistant_system_prompt' => ['sometimes', 'nullable', 'string', 'max:4000'],
+            'speech_provider' => ['sometimes', 'string', 'in:mock,openai-compatible'],
+            'speech_api_key' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'speech_base_url' => ['sometimes', 'nullable', 'url', 'max:1000'],
+            'speech_stt_model' => ['sometimes', 'nullable', 'string', 'max:128'],
+            'speech_tts_model' => ['sometimes', 'nullable', 'string', 'max:128'],
+            'speech_voice' => ['sometimes', 'nullable', 'string', 'max:64'],
+            'speech_output_format' => ['sometimes', 'nullable', 'string', 'in:mp3,wav,flac,opus,pcm'],
+            'speech_timeout' => ['sometimes', 'integer', 'min:1', 'max:120'],
             'telephony_provider' => ['sometimes', 'string', 'in:mock,fusionpbx,astpp'],
             'telephony_webhook_secret' => ['sometimes', 'nullable', 'string', 'max:1000'],
             'telephony_public_url' => ['sometimes', 'nullable', 'url', 'max:1000'],
@@ -98,6 +111,7 @@ final class VeyraSettingsController extends Controller
     {
         $secretKeys = [
             'assistant_api_key',
+            'speech_api_key',
             'telephony_webhook_secret',
             'fusionpbx_api_token',
             'astpp_api_token',

@@ -13,6 +13,20 @@ return [
         ),
     ],
 
+    'voice' => [
+        'api_key' => env('VEYRA_VOICE_API_KEY'),
+        'speech' => [
+            'provider' => env('VEYRA_SPEECH_PROVIDER', 'mock'),
+            'api_key' => env('VEYRA_SPEECH_API_KEY'),
+            'base_url' => env('VEYRA_SPEECH_BASE_URL', 'https://api.openai.com/v1'),
+            'stt_model' => env('VEYRA_SPEECH_STT_MODEL', 'whisper-1'),
+            'tts_model' => env('VEYRA_SPEECH_TTS_MODEL', 'gpt-4o-mini-tts'),
+            'voice' => env('VEYRA_SPEECH_VOICE', 'alloy'),
+            'output_format' => env('VEYRA_SPEECH_OUTPUT_FORMAT', 'mp3'),
+            'timeout' => (int) env('VEYRA_SPEECH_TIMEOUT', 30),
+        ],
+    ],
+
     'telephony' => [
         'provider' => env('VEYRA_TELEPHONY_PROVIDER', 'mock'),
         'webhook_secret' => env('VEYRA_TELEPHONY_WEBHOOK_SECRET'),

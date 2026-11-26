@@ -136,5 +136,14 @@
     "Simulating...": "Simulating...",
     "Unable to simulate the call.": "Unable to simulate the call.",
     "is disabled for this workspace.": "is disabled for this workspace.",
-    "Set a public webhook URL in Veyra Voice Settings.": "Set a public webhook URL in Veyra Voice Settings."
+    "Set a public webhook URL in Veyra Voice Settings.": "Set a public webhook URL in Veyra Voice Settings.",
+    "Speech provider": "Speech provider",
+    "Speech API key": "Speech API key",
+    "Speech base URL": "Speech base URL",
+    "STT model": "STT model",
+    "TTS model": "TTS model",
+    "Voice": "Voice",
+    "Output format": "Output format",
+    "Speech timeout (seconds)": "Speech timeout (seconds)",
+    "Provider for the REST speech endpoints at voice-api.hostedservices.cloud.": "Provider for the REST speech endpoints at voice-api.hostedservices.cloud."
 }

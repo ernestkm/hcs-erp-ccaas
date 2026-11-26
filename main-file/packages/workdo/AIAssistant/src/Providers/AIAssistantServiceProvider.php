@@ -4,6 +4,7 @@ namespace Workdo\AIAssistant\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Workdo\AIAssistant\Support\AssistantProviderManager;
+use Workdo\AIAssistant\Support\SpeechManager;
 use Workdo\AIAssistant\Support\TelephonyManager;
 use Workdo\AIAssistant\Support\VeyraSettings;
 
@@ -33,6 +34,7 @@ class AIAssistantServiceProvider extends ServiceProvider
 
         $this->app->singleton(VeyraSettings::class);
         $this->app->singleton(AssistantProviderManager::class);
+        $this->app->singleton(SpeechManager::class);
         $this->app->singleton(TelephonyManager::class);
 
         $this->app->register(EventServiceProvider::class);
