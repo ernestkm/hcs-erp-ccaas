@@ -28,6 +28,7 @@ interface DealShowProps {
     availableProducts: any[];
     availableSources: any[];
     availableClients: any[];
+    [key: string]: unknown;
 }
 
 export default function Show() {
@@ -45,7 +46,7 @@ export default function Show() {
 
 
     const renderSectionHeader = () => {
-        const headers = {
+        const headers: Record<string, string> = {
             general: t('General'),
             tasks: t('Tasks'),
             users: t('Users'),
@@ -84,7 +85,7 @@ export default function Show() {
         );
     };
 
-    const [addHandlers, setAddHandlers] = useState({});
+    const [addHandlers, setAddHandlers] = useState<Record<string, () => void>>({});
 
     const renderSectionContent = () => {
         switch (activeSection) {

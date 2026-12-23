@@ -8,6 +8,7 @@ import { getImagePath } from '@/utils/helpers';
 
 interface MediaPickerProps {
   label?: string;
+  className?: string;
   value?: string | string[];
   onChange: (value: string | string[]) => void;
   multiple?: boolean;
@@ -21,6 +22,7 @@ interface MediaPickerProps {
 
 export default function MediaPicker({
   label,
+  className,
   value = '',
   onChange,
   multiple = false,
@@ -68,7 +70,7 @@ export default function MediaPicker({
     : (safeValue ? [getDisplayUrl(safeValue as string)] : []);
 
   return (
-    <div>
+    <div className={className}>
       {label && <Label htmlFor={id} required={required}>{label}</Label>}
 
       <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center min-w-0">

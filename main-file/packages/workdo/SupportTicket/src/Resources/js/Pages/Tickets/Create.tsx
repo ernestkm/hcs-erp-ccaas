@@ -30,7 +30,8 @@ interface Field {
   placeholder: string;
   width: string;
   is_required: boolean;
-  custom_id: string;
+  custom_id: number;
+  order: number;
 }
 
 interface CreateProps {
@@ -280,10 +281,9 @@ export default function Create({ categories, staff, clients, vendors, allFields,
                       <div key={field.id} className="col-span-12">
                         <Label htmlFor="description" required={field.is_required}>{t(field.name)}</Label>
                         <RichTextEditor
-                          value={data.description}
+                          content={data.description}
                           onChange={(value) => setData('description', value)}
                           placeholder={t(field.placeholder)}
-                          rows={3}
                           className={errors.description ? 'border-red-500' : ''}
                         />
                         {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description}</p>}

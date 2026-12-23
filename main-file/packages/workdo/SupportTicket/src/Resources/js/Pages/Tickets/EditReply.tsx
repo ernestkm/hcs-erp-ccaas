@@ -68,7 +68,8 @@ interface Field {
   placeholder: string;
   width: string;
   is_required: boolean;
-  custom_id: string;
+  custom_id: number;
+  order: number;
 }
 
 interface EditReplyProps {

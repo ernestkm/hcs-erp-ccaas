@@ -117,7 +117,8 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   (Laravel returns nested keys like `billing_address.name`) brings it to
   **271**. Typing the Lead index props and the SupportTicket ticket form
   (including passing `content` instead of `value` to RichTextEditor) brings it
-  to **240**.
+  to **240**. Typing the Deal show props, adding `variant` to BadgeUI and
+  `className` to MediaPicker brings it to **213**.
 
 ## Smoke checks
 

@@ -7,14 +7,23 @@ interface BadgeUIProps {
     className?: string;
     icon?: LucideIcon;
     color?: string;
+    variant?: 'default' | 'outline' | 'secondary' | 'destructive';
     onClick?: () => void;
 }
+
+const variantClasses: Record<NonNullable<BadgeUIProps['variant']>, string> = {
+    default: '',
+    outline: 'bg-transparent text-foreground ring-border',
+    secondary: 'bg-muted text-muted-foreground ring-border',
+    destructive: 'bg-destructive/10 text-destructive ring-destructive/30',
+};
 
 export default function BadgeUI({
     children,
     className,
     icon: Icon,
     color,
+    variant,
     onClick
 }: BadgeUIProps) {
     let customStyle: React.CSSProperties = {};
@@ -51,6 +60,7 @@ export default function BadgeUI({
             style={customStyle}
             className={cn(
                 "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium capitalize max-w-full ring-1 ring-inset bg-zinc-50 text-zinc-700 ring-zinc-600/20 dark:bg-zinc-800/60 dark:text-zinc-300 dark:ring-zinc-700",
+                variant && variantClasses[variant],
                 className,
                 onClick && "cursor-pointer"
             )}
