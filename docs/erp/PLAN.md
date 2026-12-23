@@ -119,7 +119,9 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   (including passing `content` instead of `value` to RichTextEditor) brings it
   to **240**. Typing the Deal show props, adding `variant` to BadgeUI and
   `className` to MediaPicker brings it to **213**. Typing the title-section
-  errors and Revenue index props brings it to **203**.
+  errors and Revenue index props brings it to **203**. Fixing the Revenue row
+  shape and the two SupportTicket import pages (wrong `@/Components` casing,
+  non-existent `CardBody`) brings it to **191**.
 
 ## Smoke checks
 

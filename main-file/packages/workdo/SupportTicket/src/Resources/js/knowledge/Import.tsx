@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useForm } from '@inertiajs/react';
-import { Card, CardHeader, CardBody } from '@/Components/ui/card';
-import { Button } from '@/Components/ui/button';
-import { Input } from '@/Components/ui/input';
-import { Label } from '@/Components/ui/label';
+import { Card, CardHeader, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useTranslation } from 'react-i18next';
 
 interface ImportKnowledgeProps {
@@ -31,7 +31,7 @@ export default function ImportKnowledge({ routes }: ImportKnowledgeProps) {
                     <CardHeader>
                         <h5>{t('Import Knowledge Base')}</h5>
                     </CardHeader>
-                    <CardBody>
+                    <CardContent>
                         <form onSubmit={handleSubmit} encType="multipart/form-data">
                             <div className="form-group">
                                 <Label htmlFor="file">{t('Select CSV File')}</Label>
@@ -40,7 +40,7 @@ export default function ImportKnowledge({ routes }: ImportKnowledgeProps) {
                                     name="file"
                                     accept=".csv"
                                     required
-                                    onChange={(e) => setData('file', e.target.files?.[0] || null)}
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setData('file', e.target.files?.[0] || null)}
                                 />
                                 <small className="form-text text-muted">
                                     {t('Please upload CSV file with columns: title, description, category')}
@@ -60,7 +60,7 @@ export default function ImportKnowledge({ routes }: ImportKnowledgeProps) {
                                 </Button>
                             </div>
                         </form>
-                    </CardBody>
+                    </CardContent>
                 </Card>
             </div>
         </div>

@@ -30,6 +30,9 @@ interface Revenue {
     id: number;
     revenue_number: string;
     revenue_date: string;
+    category_id: number;
+    bank_account_id: number;
+    description: string;
     category: { id: number; category_name: string };
     bank_account: { id: number; account_name: string };
     chart_of_account?: { id: number; account_code: string; account_name: string };
@@ -37,6 +40,7 @@ interface Revenue {
     reference_number: string;
     status: 'draft' | 'approved' | 'posted';
     approved_by: { id: number; name: string, email: string, avatar: string } | null;
+    creator?: { id: number; name: string };
     created_at: string;
 }
 
@@ -66,6 +70,12 @@ interface RevenueFilters {
 interface RevenueIndexProps {
     revenues: {
         data: Revenue[];
+        current_page: number;
+        last_page: number;
+        per_page: number;
+        total: number;
+        from: number;
+        to: number;
         meta?: any;
     };
     categories: Category[];
