@@ -61,6 +61,7 @@ export interface User {
 }
 
 export interface VendorFilters {
+    tax_number?: string;
     company_name: string;
     vendor_code: string;
     contact_person_name: string;

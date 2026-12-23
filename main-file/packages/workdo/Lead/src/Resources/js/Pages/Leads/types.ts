@@ -30,6 +30,8 @@ export interface Lead {
     discussions?: any[];
     calls?: any[];
     activities?: any[];
+    files?: any[];
+    description?: string;
 }
 
 export interface LeadFormData {

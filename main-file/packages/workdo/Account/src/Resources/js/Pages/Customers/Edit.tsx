@@ -28,7 +28,7 @@ export default function Edit({ customer, auth }: EditCustomerProps) {
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState('general');
 
-    const { data, setData, put, processing, errors } = useForm<CustomerFormData>({
+    const { data, setData, put, processing, errors: rawErrors } = useForm<CustomerFormData>({
         user_id: customer.user_id,
         company_name: customer.company_name || '',
         contact_person_name: customer.contact_person_name || '',
@@ -57,6 +57,10 @@ export default function Edit({ customer, auth }: EditCustomerProps) {
         same_as_billing: customer.same_as_billing || false,
         notes: customer.notes || '',
     });
+
+    // Laravel returns nested validation keys (e.g. "billing_address.name"),
+    // which Inertia's keyof-based errors type does not model.
+    const errors = rawErrors as Partial<Record<string, string>>;
 
     const setDataWrapper = (key: string, value: any) => {
         setData(key as keyof CustomerFormData, value);

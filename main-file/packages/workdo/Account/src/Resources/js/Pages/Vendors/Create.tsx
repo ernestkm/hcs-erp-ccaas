@@ -28,7 +28,7 @@ export default function Create({ users = [], auth }: CreateProps) {
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState('general');
 
-    const { data, setData, post, processing, errors } = useForm<CreateVendorFormData>({
+    const { data, setData, post, processing, errors: rawErrors } = useForm<CreateVendorFormData>({
         user_id: undefined,
         company_name: '',
         contact_person_name: '',
@@ -57,6 +57,10 @@ export default function Create({ users = [], auth }: CreateProps) {
         same_as_billing: false,
         notes: '',
     });
+
+    // Laravel returns nested validation keys (e.g. "billing_address.name"),
+    // which Inertia's keyof-based errors type does not model.
+    const errors = rawErrors as Partial<Record<string, string>>;
 
     const setDataWrapper = (key: string, value: any) => {
         setData(key as keyof CreateVendorFormData, value);

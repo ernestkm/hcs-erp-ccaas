@@ -59,6 +59,12 @@ export interface Deal {
     tasks_count?: number;
     complete_tasks_count?: number;
     user_deals?: any[];
+    emails?: any[];
+    calls?: any[];
+    files?: any[];
+    discussions?: any[];
+    client_deals?: any[];
+    activities?: any[];
 }
 
 export interface CreateDealFormData {

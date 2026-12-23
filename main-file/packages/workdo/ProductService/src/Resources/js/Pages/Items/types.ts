@@ -13,12 +13,19 @@ export interface Item {
     sale_price?: number;
     purchase_price?: number;
     quantity?: number;
+    total_quantity?: number;
     type?: string;
     category?: Category;
     unit_relation?: {
         unit_name: string;
     };
     image?: string;
+    images?: string[];
+    custom_fields?: Record<string, unknown>;
+    has_warranty?: number;
+    warranty_type?: string;
+    warranty_duration?: string;
+    warranty_terms?: string;
 }
 
 export interface ItemFormData {
@@ -33,8 +40,14 @@ export interface ItemFormData {
     unit?: string;
     quantity?: string;
     image?: string;
+    images?: string[];
     warehouse_id?: string;
     type?: string;
+    custom_fields?: Record<string, unknown>;
+    has_warranty?: number;
+    warranty_type?: string;
+    warranty_duration?: string;
+    warranty_terms?: string;
 }
 
 export interface Tax {

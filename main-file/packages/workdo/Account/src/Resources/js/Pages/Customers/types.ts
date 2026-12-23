@@ -9,6 +9,7 @@ export interface Address {
 }
 
 export interface Customer {
+    avatar?: string;
   id: number;
   user_id?: number;
   customer_code: string;

@@ -28,7 +28,7 @@ export default function Edit({ vendor, auth }: EditProps) {
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState('general');
 
-    const { data, setData, put, processing, errors } = useForm<CreateVendorFormData>({
+    const { data, setData, put, processing, errors: rawErrors } = useForm<CreateVendorFormData>({
         user_id: vendor.user_id?.toString() || undefined,
         company_name: vendor.company_name || '',
         contact_person_name: vendor.contact_person_name || '',
@@ -57,6 +57,10 @@ export default function Edit({ vendor, auth }: EditProps) {
         same_as_billing: vendor.same_as_billing || false,
         notes: vendor.notes || '',
     });
+
+    // Laravel returns nested validation keys (e.g. "billing_address.name"),
+    // which Inertia's keyof-based errors type does not model.
+    const errors = rawErrors as Partial<Record<string, string>>;
 
     const setDataWrapper = (key: string, value: any) => {
         setData(key as keyof CreateVendorFormData, value);
