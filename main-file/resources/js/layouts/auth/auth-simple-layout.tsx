@@ -39,7 +39,7 @@ export default function AuthSimpleLayout({
 
     const logoSrc = settings.themeMode === 'dark' ? (settings.logo_light || settings.logo_dark) : (settings.logo_dark || settings.logo_light);
     const primaryColor = getPrimaryColor();
-    const companyName = settings.titleText || 'ERPGo SaaS';
+    const companyName = settings.titleText || 'HCS ERP';
 
     return (
         <div className={`${dir} min-h-[100dvh] h-[100dvh] overflow-hidden flex flex-col [@media(min-width:769px)]:flex-row w-full bg-white dark:bg-gray-900 font-sans`} dir={dir} style={{ direction: dir }}>

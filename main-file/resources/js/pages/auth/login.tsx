@@ -46,7 +46,7 @@ import { usePageButtons } from '@/hooks/usePageButtons';
 function LoginSideContent() {
     const { t } = useTranslation();
     const { settings } = useBrand();
-    const companyName = settings?.titleText || 'ERPGo SaaS';
+    const companyName = settings?.titleText || 'HCS ERP';
 
     return (
         <>

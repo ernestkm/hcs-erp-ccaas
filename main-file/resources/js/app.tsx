@@ -89,8 +89,8 @@ createInertiaApp({
         } else {
             customTitle = pageProps?.adminAllSetting?.titleText;
         }
-        const appName = customTitle || import.meta.env.VITE_APP_NAME || "Veyra";
-        return `${title} - ${appName}`;
+        const appName = customTitle || import.meta.env.VITE_APP_NAME || "HCS ERP";
+        return title ? `${title} - ${appName}` : appName;
     },
     resolve: (name) => {
         const allPages = {
@@ -133,6 +133,6 @@ createInertiaApp({
         );
     },
     progress: {
-        color: "#00BFA5",
+        color: "#198CFF",
     },
 });

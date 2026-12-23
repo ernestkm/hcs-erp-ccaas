@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,16 +10,27 @@
         --veyra-teal: #00bfa5;
         --veyra-amber: #ffb547;
         --veyra-cloud: #f6f7fb;
-        --veyra-font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+        --veyra-font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
         --veyra-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+        /* HCS brand tokens (source: hostedservices.cloud marketing site) */
+        --hcs-blue: #198cff;
+        --hcs-blue-strong: #1570d0;
+        --hcs-amber: #f59e0b;
+        --hcs-cyan: #06b6d4;
+        --hcs-deep: #0a0b0d;
+        --hcs-surface-soft: #f7f7f7;
+        --hcs-border: #dee1e6;
+        --hcs-text-secondary: #5b616e;
+        --hcs-font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
         --background: 0 0% 100%;
         --foreground: 240 10% 3.9%;
         --card: 0 0% 100%;
         --card-foreground: 240 10% 3.9%;
         --popover: 0 0% 100%;
         --popover-foreground: 240 10% 3.9%;
-        --primary: 240 5.9% 10%;
-        --primary-foreground: 0 0% 98%;
+        --primary: 211 82% 45%;
+        --primary-foreground: 0 0% 100%;
         --secondary: 240 4.8% 95.9%;
         --secondary-foreground: 240 5.9% 10%;
         --muted: 240 4.8% 95.9%;
@@ -30,12 +41,12 @@
         --destructive-foreground: 0 0% 98%;
         --border: 240 5.9% 90%;
         --input: 240 5.9% 90%;
-        --ring: 240 5.9% 10%;
+        --ring: 210 100% 55%;
         --radius: 0.5rem;
         --sidebar-background: 0 0% 98%;
         --sidebar-foreground: 240 5.3% 26.1%;
-        --sidebar-primary: 240 5.9% 10%;
-        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-primary: 211 82% 45%;
+        --sidebar-primary-foreground: 0 0% 100%;
         --sidebar-accent: 240 4.8% 95.9%;
         --sidebar-accent-foreground: 240 5.9% 10%;
         --sidebar-border: 220 13% 91%;
@@ -49,8 +60,8 @@
         --card-foreground: 0 0% 98%;
         --popover: 240 10% 3.9%;
         --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 240 5.9% 10%;
+        --primary: 211 82% 45%;
+        --primary-foreground: 0 0% 100%;
         --secondary: 240 3.7% 15.9%;
         --secondary-foreground: 0 0% 98%;
         --muted: 240 3.7% 15.9%;

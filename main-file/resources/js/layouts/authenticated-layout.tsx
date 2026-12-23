@@ -76,7 +76,7 @@ function AuthenticatedLayoutContent({
                 dir={settings.layoutDirection === 'rtl' ? 'rtl' : 'ltr'}
             >
                 <header
-                    className={`bg-background flex h-auto min-h-12 shrink-0 items-center gap-2 px-3 py-2 border-b mb-2 justify-between sm:h-12 sm:px-6 lg:px-8 xl:px-12 sm:py-1`}
+                    className={`sticky top-0 z-20 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 flex h-auto min-h-12 shrink-0 items-center gap-2 px-3 py-2 border-b border-border/70 mb-2 justify-between sm:h-12 sm:px-6 lg:px-8 xl:px-12 sm:py-1`}
                     >
                     {/* Sidebar + Breadcrumb */}
                     <div className={`flex items-center gap-2`} >
@@ -198,7 +198,7 @@ function AuthenticatedLayoutContent({
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            className="flex items-centergap-2 h-8 px-3 hidden md:flex"
+                                            className="flex items-center gap-2 h-8 px-3 hidden md:flex"
                                             onClick={() => router.visit(backUrl)}
                                         >
                                             <ArrowLeft className="h-4 w-4 rtl:rotate-180" />

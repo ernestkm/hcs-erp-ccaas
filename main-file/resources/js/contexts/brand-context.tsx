@@ -42,7 +42,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     logo_dark: globalSettings?.logo_dark || '',
     logo_light: globalSettings?.logo_light || '',
     favicon: globalSettings?.favicon || '',
-    titleText: globalSettings?.titleText || 'Veyra',
+    titleText: globalSettings?.titleText || 'HCS ERP',
     footerText: globalSettings?.footerText || `© ${new Date().getFullYear()} Veyra. Operations, spoken.`,
     sidebarVariant: globalSettings?.sidebarVariant || 'inset',
     sidebarStyle: globalSettings?.sidebarStyle || 'plain',
