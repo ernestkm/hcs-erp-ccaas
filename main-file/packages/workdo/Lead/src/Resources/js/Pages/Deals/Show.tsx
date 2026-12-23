@@ -103,21 +103,21 @@ export default function Show() {
                     });
                 }} />;
             case 'tasks':
-                return <Tasks deal={currentDeal} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, tasks: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Tasks deal={currentDeal} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, tasks: handler}))} />;
             case 'users':
-                return <Users deal={currentDeal} availableUsers={availableUsers} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, users: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Users deal={currentDeal} availableUsers={availableUsers} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, users: handler}))} />;
             case 'products':
-                return <Products deal={currentDeal} availableProducts={availableProducts} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, products: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Products deal={currentDeal} availableProducts={availableProducts} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, products: handler}))} />;
             case 'sources':
-                return <Sources deal={currentDeal} availableSources={availableSources} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, sources: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Sources deal={currentDeal} availableSources={availableSources} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, sources: handler}))} />;
             case 'files':
-                return <Files deal={currentDeal} onDealUpdate={setCurrentDeal} />;
+                return <Files deal={currentDeal} />;
             case 'calls':
-                return <Calls deal={currentDeal} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, calls: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Calls deal={currentDeal} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, calls: handler}))} />;
             case 'activity':
-                return <Activity deal={currentDeal} onDealUpdate={setCurrentDeal} />;
+                return <Activity deal={currentDeal} />;
             case 'clients':
-                return <Clients deal={currentDeal} availableClients={availableClients} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, clients: handler}))} onDealUpdate={setCurrentDeal} />;
+                return <Clients deal={currentDeal} availableClients={availableClients} onRegisterAddHandler={(handler) => setAddHandlers(prev => ({...prev, clients: handler}))} />;
             default:
                 return (
                     <div className="text-center py-8 text-gray-500">

@@ -104,11 +104,11 @@ export default function General({ deal, onStatusChange }: GeneralProps) {
 
     const customFields = useFormFields('getCustomFields', { ...deal, module: 'Lead', sub_module: 'Deal', id: deal.id }, () => { }, {}, 'view', t);
 
-    const emailSubjectAI = useFormFields('aiField', emailForm, (field, value) => {
+    const emailSubjectAI = useFormFields('aiField', emailForm, (field: string, value: string) => {
         setEmailData(field as any, value);
     }, {}, 'create', 'subject', 'Subject', 'lead', 'deal_email');
 
-    const emailDescriptionAI = useFormFields('aiField', emailForm, (field, value) => {
+    const emailDescriptionAI = useFormFields('aiField', emailForm, (field: string, value: string) => {
         setEmailData(field as any, value);
         setEmailEditorKey(prev => prev + 1);
     }, {}, 'create', 'description', 'Description', 'lead', 'deal_email');

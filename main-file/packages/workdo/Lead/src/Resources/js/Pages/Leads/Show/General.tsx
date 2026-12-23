@@ -125,11 +125,11 @@ export default function General({ lead }: GeneralProps) {
 
     const customFields = useFormFields('getCustomFields', { ...lead, module: 'Lead', sub_module: 'Lead', id: lead.id }, () => {}, {}, 'view', t);
 
-    const emailSubjectAI = useFormFields('aiField', emailForm, (field, value) => {
+    const emailSubjectAI = useFormFields('aiField', emailForm, (field: string, value: string) => {
         setEmailData(field as any, value);
     }, {}, 'create', 'subject', 'Subject', 'lead', 'lead_email');
 
-    const emailDescriptionAI = useFormFields('aiField', emailForm, (field, value) => {
+    const emailDescriptionAI = useFormFields('aiField', emailForm, (field: string, value: string) => {
         setEmailData(field as any, value);
         setEmailEditorKey(prev => prev + 1);
     }, {}, 'create', 'description', 'Description', 'lead', 'lead_email');

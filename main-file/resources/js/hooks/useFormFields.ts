@@ -4,6 +4,7 @@ import { usePage } from '@inertiajs/react';
 interface FormField {
     id: string;
     component: ReactNode;
+    label?: string;
     order?: number;
 }
 

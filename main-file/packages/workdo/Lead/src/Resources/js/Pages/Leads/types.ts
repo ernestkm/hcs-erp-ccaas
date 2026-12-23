@@ -23,6 +23,7 @@ export interface Lead {
     created_at: string;
     additional_images?: string[] | string;
     stage?: any;
+    pipeline?: any;
     user?: any;
     user_leads?: any[];
     tasks?: any[];
