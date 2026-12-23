@@ -25,7 +25,10 @@ Root instructions for `/root/erpgo-saas`; the Laravel app is `main-file/`, not t
 - After `.env` edits: `php artisan config:clear && php artisan route:clear`. After provider/module cache edits: `php artisan optimize:clear`.
 - Web app is installer-gated: `CheckInstallation` redirects all non-`install*` requests to `/install` unless `storage/installed` exists.
 - Tests are not hermetic: `phpunit.xml` overrides cache/session/mail/queue, but DB overrides are commented; no `.env.testing` exists, so tests use `.env` DB and installation state.
-- Only `tests/Feature/ExampleTest.php` exists; no package test suites found.
+- The repo `.env` currently names MySQL DB `test` and user `test`, which do not exist on the server. Do not rewrite `.env`; pass overrides inline, e.g. `DB_HOST=localhost DB_USERNAME=root DB_PASSWORD= DB_DATABASE=veyra_erp_test php artisan test` (never point tests at a DB you do not own: many feature tests use `RefreshDatabase`).
+- `./vendor/bin/pint --test` already fails on many pre-existing files; format/check only the files you changed, not the whole tree.
+- `node_modules/.bin` shims can lack execute bits (e.g. `npm run build` reports `tsc: not found`). Fix locally with `chmod +x node_modules/.bin/*` plus the referenced bin files, or reinstall with `npm install`.
+- Tests live in `main-file/tests/` (Unit + Feature, including `Feature/Veyra` for the AIAssistant module); no package under `packages/workdo/` ships its own test suite. Many feature tests use `RefreshDatabase`, so the configured DB must be reachable.
 
 ## Key Files & Context Injection
 
@@ -33,8 +36,9 @@ Root instructions for `/root/erpgo-saas`; the Laravel app is `main-file/`, not t
 - `routes/web.php`: main app routes behind `auth`, `verified`, `PlanModuleCheck`; `routes/installer.php`: `/install*`.
 - `bootstrap/providers.php`: registers `PackageServiceProvider`; it scans `packages/workdo/*/composer.json` and registers PSR-4 namespaces and Laravel providers at boot.
 - `packages/workdo/<Module>/`: module boundary. Keep directory name, `module.json.name`, PSR-4 namespace, seeder `Workdo\<Module>\Database\Seeders\<Module>DatabaseSeeder`, and migration path aligned; `package:seed` derives the seeder from its argument.
-- Module enablement is DB-driven (`AddOn.is_enable`) and cached forever via `Cache::rememberForever`; direct DB changes require `Module::moduleCacheForget()`.
-- Vite input glob is `packages/workdo/*/src/Resources/js/app.tsx`; modules without that file are not frontend entries.
+- Module enablement is DB-driven (`AddOn.is_enable`) and cached forever via `Cache::rememberForever` in `app/Classes/Module.php`; direct DB changes require `Module::moduleCacheForget()`.
+- Vite inputs are `resources/css/app.css`, `resources/js/app.tsx`, plus a glob of `packages/workdo/*/src/Resources/js/app.tsx`; modules without that file are not frontend entries.
+- Frontend is React (`app.tsx`, `@vitejs/plugin-react`); `@inertiajs/vue3` is in `package.json` but unused (no `.vue` files). Do not assume Vue.
 - `tsconfig.json` includes only `resources/js/**/*`; `npm run build` typechecks core JS only while Vite transpiles package TSX without typechecking it.
 - `ziggy-js` resolves via `vendor/tightenco/ziggy` in both Vite and tsconfig.
 - `HandleInertiaRequests::share()` injects auth/permissions/activated packages, all modules, admin/company settings, image prefix, currencies, and languages into every Inertia page.
@@ -66,6 +70,7 @@ Invariants:
 - Scaffold package: `php artisan package:make <Name>` (stubs in `stubs/react-package-stubs/`).
 - Scaffold CRUD: `php artisan make:crudly <Name> --package=<Module> --fields="title:textbox:required"` (generator: `stubs/crudly/generators/CrudlyGenerator.php`); follow the command's migrate prompt.
 - Translations: `php extract-translations.php` writes `resources/lang/en.json`; `php extract-translations.php <Module>` writes `packages/workdo/<Module>/src/Resources/lang/en.json`.
+- Typecheck package TSX (not covered by `npm run build`): write a temporary `tsconfig.pkg-check.json` with `"extends": "./tsconfig.json"` and an `include` of `packages/workdo/<Module>/src/Resources/js/**/*.{ts,tsx}`, run `./node_modules/.bin/tsc -p tsconfig.pkg-check.json --noEmit`, then delete it.
 
 ## Related Prompts or Skills (load when relevant)
 
