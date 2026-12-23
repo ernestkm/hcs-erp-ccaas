@@ -122,7 +122,9 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   errors and Revenue index props brings it to **203**. Fixing the Revenue row
   shape and the two SupportTicket import pages (wrong `@/Components` casing,
   non-existent `CardBody`) brings it to **191**. Removing unused deal-show props
-  and typing the form-field hook and AI callbacks brings it to **172**.
+  and typing the form-field hook and AI callbacks brings it to **172**. Deal
+  filter/form fields, kanban map keys, CTA-section errors and settings sort
+  callbacks bring it to **158**.
 
 ## Smoke checks
 

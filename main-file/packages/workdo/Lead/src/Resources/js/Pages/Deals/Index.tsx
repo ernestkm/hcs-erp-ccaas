@@ -45,6 +45,7 @@ export default function Index() {
         stage_id: urlParams.get('stage_id') || '',
         status: urlParams.get('status') || '',
         is_active: urlParams.get('is_active') || '',
+        user_id: urlParams.get('user_id') || '',
     });
 
     const [perPage] = useState(urlParams.get('per_page') || '10');
@@ -96,6 +97,7 @@ export default function Index() {
             stage_id: '',
             status: '',
             is_active: '',
+            user_id: '',
         });
         router.get(route('lead.deals.index'), { per_page: perPage, view: viewMode });
     };
@@ -141,7 +143,7 @@ export default function Index() {
             color: colors[index % colors.length]
         }));
 
-        const tasksByStage = {};
+        const tasksByStage: Record<string, Array<Record<string, unknown>>> = {};
         columns.forEach(col => {
             tasksByStage[col.id] = [];
         });

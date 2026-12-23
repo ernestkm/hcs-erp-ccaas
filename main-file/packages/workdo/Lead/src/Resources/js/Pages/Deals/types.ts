@@ -83,6 +83,7 @@ export interface CreateDealFormData {
     is_active: boolean;
     creator_id: string;
     client_id: string[];
+    clients: string[];
 }
 
 export interface EditDealFormData {

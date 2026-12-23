@@ -33,7 +33,9 @@ export default function CtaSection({ ctaSections }: CtaSectionProps) {
         faq: { title: '', description: '' }
     };
 
-    const { data, setData, post, processing, errors } = useForm<CtaSectionData>(ctaSections || defaultCtaSections);
+    const { data, setData, post, processing, errors: rawErrors } = useForm<CtaSectionData>(ctaSections || defaultCtaSections);
+    // Laravel returns nested validation keys (e.g. "knowledge_base.title").
+    const errors = rawErrors as Partial<Record<string, string>>;
 
 
     const submit = (e: React.FormEvent) => {

@@ -76,7 +76,7 @@ export default function SupportSettings({ userSettings, fields: initialFields, a
     fetch(route('support-ticket.fields.get'))
       .then(response => response.json())
       .then(data => {
-        const sortedFields = (data.fields || []).sort((a, b) => a.order - b.order);
+        const sortedFields = (data.fields || []).sort((a: any, b: any) => a.order - b.order);
         setFields(sortedFields);
       })
       .catch(() => setFields([]));
