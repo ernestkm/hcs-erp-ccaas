@@ -44,7 +44,8 @@ interface Field {
     placeholder: string;
     width: string;
     is_required: boolean;
-    custom_id: string;
+    custom_id: number;
+    order: number;
 }
 
 interface CreateTicketProps {
@@ -99,7 +100,8 @@ export default function CreateTicket({ categories, allFields, customFields, sett
         status: 'In Progress',
         description: '',
         account_type: 'custom',
-        fields: {} as Record<string, any>
+        fields: {} as Record<string, any>,
+        attachments: [] as File[]
     });
 
     useEffect(() => {
@@ -137,9 +139,7 @@ export default function CreateTicket({ categories, allFields, customFields, sett
         } else {
             setSelectedFiles([]);
             // Remove attachments from form data if no files
-            const newData = { ...data };
-            delete newData.attachments;
-            setData(newData as any);
+            setData({ ...data, attachments: [] });
         }
     };
 
@@ -383,7 +383,7 @@ export default function CreateTicket({ categories, allFields, customFields, sett
                                                 <div key={field.id} className={colSpan}>
                                                     <Label htmlFor="description" className="block text-gray-700 font-medium mb-2" required={field.is_required}>{t(field.name)}</Label>
                                                     <RichTextEditor
-                                                        value={data.description}
+                                                        content={data.description}
                                                         onChange={(value) => setData('description', value)}
                                                         placeholder={t(field.placeholder)}
                                                     />
@@ -505,7 +505,7 @@ export default function CreateTicket({ categories, allFields, customFields, sett
                                                     <div key={field.id} className={colSpan}>
                                                         <Label htmlFor={`field-${field.id}`} className="block text-gray-700 font-medium mb-2" required={field.is_required}>{t(field.name)}</Label>
                                                         <RichTextEditor
-                                                            value={data.fields[field.id] || ''}
+                                                            content={data.fields[field.id] || ''}
                                                             onChange={(value) => setData('fields', {...data.fields, [field.id]: value})}
                                                             placeholder={t(field.placeholder)}
                                                         />
@@ -574,7 +574,7 @@ export default function CreateTicket({ categories, allFields, customFields, sett
                                             <div className="col-span-12">
                                                 <Label htmlFor="description" className="block text-gray-700 font-medium mb-2">{t('Description')}</Label>
                                                 <RichTextEditor
-                                                    value={data.description}
+                                                    content={data.description}
                                                     onChange={(value) => setData('description', value)}
                                                     placeholder="Please describe your issue in detail..."
                                                 />

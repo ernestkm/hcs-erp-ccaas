@@ -115,7 +115,9 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   brings the Wave 1 backlog to **383**. Casting Inertia's `errors` object to
   `Partial<Record<string, string>>` in the Customer/Vendor create/edit forms
   (Laravel returns nested keys like `billing_address.name`) brings it to
-  **271**.
+  **271**. Typing the Lead index props and the SupportTicket ticket form
+  (including passing `content` instead of `value` to RichTextEditor) brings it
+  to **240**.
 
 ## Smoke checks
 

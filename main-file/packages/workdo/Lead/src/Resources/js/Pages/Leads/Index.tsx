@@ -172,7 +172,7 @@ export default function Index() {
             color: colors[index % colors.length]
         }));
 
-        const tasksByStage = {};
+        const tasksByStage: Record<string, Array<Record<string, unknown>>> = {};
         columns.forEach(col => {
             tasksByStage[col.id] = [];
         });

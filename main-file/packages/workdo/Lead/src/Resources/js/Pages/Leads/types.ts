@@ -85,10 +85,34 @@ export interface LeadFilters {
 export type PaginatedLeads = PaginatedData<Lead>;
 export type LeadModalState = ModalState<Lead>;
 
+export interface LeadStage {
+    id: number;
+    name: string;
+    pipeline_id?: number;
+    [key: string]: unknown;
+}
+
+export interface LeadPipeline {
+    id: number;
+    name: string;
+    [key: string]: unknown;
+}
+
+export interface LeadLookup {
+    id: number;
+    name: string;
+    [key: string]: unknown;
+}
+
 export interface LeadsIndexProps {
     leads: PaginatedLeads;
     auth: AuthContext;
-    users: any[];
+    users: LeadLookup[];
+    stages: LeadStage[];
+    pipelines: LeadPipeline[];
+    labels: LeadLookup[];
+    sources: LeadLookup[];
+    products: LeadLookup[];
     currentPipelineId?: number | null;
     [key: string]: unknown;
 }
