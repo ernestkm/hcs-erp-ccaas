@@ -48,7 +48,9 @@ export default function TitleSection({ titleSections }: TitleSectionProps) {
         contact: { title: '', description: '' }
     };
 
-    const { data, setData, post, processing, errors } = useForm<TitleSectionData>(titleSections || defaultTitleSections);
+    const { data, setData, post, processing, errors: rawErrors } = useForm<TitleSectionData>(titleSections || defaultTitleSections);
+    // Laravel returns nested validation keys (e.g. "create_ticket.title").
+    const errors = rawErrors as Partial<Record<string, string>>;
 
 
     const submit = (e: React.FormEvent) => {

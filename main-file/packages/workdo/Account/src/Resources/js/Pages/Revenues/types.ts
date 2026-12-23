@@ -55,6 +55,17 @@ export interface ChartOfAccount {
 export interface RevenueIndexProps {
     revenues: Revenue[];
     auth: any;
+    categories: Category[];
+    bankAccounts: BankAccount[];
+    chartOfAccounts: ChartOfAccount[];
+    filters?: {
+        search?: string;
+        category_id?: string;
+        status?: string;
+        bank_account_id?: string;
+    };
+    summary?: Record<string, unknown>;
+    [key: string]: unknown;
 }
 
 export interface CreateRevenueProps {

@@ -118,7 +118,8 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   **271**. Typing the Lead index props and the SupportTicket ticket form
   (including passing `content` instead of `value` to RichTextEditor) brings it
   to **240**. Typing the Deal show props, adding `variant` to BadgeUI and
-  `className` to MediaPicker brings it to **213**.
+  `className` to MediaPicker brings it to **213**. Typing the title-section
+  errors and Revenue index props brings it to **203**.
 
 ## Smoke checks
 
