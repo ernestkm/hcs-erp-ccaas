@@ -62,10 +62,10 @@ export function NavUser({
 
         <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="flex items-center gap-2 h-8 px-3 rounded-md">
+          <Button variant="ghost" aria-label={t('User menu')} className="flex items-center gap-2 h-8 px-3 rounded-md">
             <Avatar className="h-8 w-8 rounded-full">
               {(user as any).avatar && <AvatarImage src={getImagePath((user as any).avatar)} alt={user.name} />}
-              <AvatarFallback className="bg-muted rounded-full">{user.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="bg-muted rounded-full text-xs font-semibold">{user.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
@@ -112,6 +112,7 @@ export function NavUser({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
+              aria-label={t('User menu')}
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-md">

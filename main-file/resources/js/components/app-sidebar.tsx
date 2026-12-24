@@ -52,7 +52,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="hover:!bg-transparent active:!bg-transparent !transition-none hover:!translate-x-0">
-              <Link href={route('dashboard')} className="flex items-center !py-4 h-auto justify-center">
+              <Link href={route('dashboard')} aria-label={settings.titleText || 'HCS ERP'} className="flex items-center !py-4 h-auto justify-center">
                 {/* Logo for expanded sidebar */}
                 <div className="group-data-[collapsible=icon]:hidden flex items-center">
                   {(() => {
@@ -68,7 +68,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         className="w-auto max-w-[180px] transition-all duration-200"
                       />
                     ) : (
-                      <div className="h-12 text-inherit font-semibold flex items-center text-lg tracking-tight">
+                      <div className="font-display flex h-12 items-center text-lg font-semibold tracking-tight text-inherit">
                         {settings.titleText || 'HCS ERP'}
                       </div>
                     );
@@ -99,13 +99,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarMenuItem>
         </SidebarMenu>
         <div className="px-2 group-data-[collapsible=icon]:px-2">
-          <div className="relative">
-            <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-data-[collapsible=icon]:hidden" />
+          <div className="relative" role="search">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground group-data-[collapsible=icon]:hidden" aria-hidden="true" />
             <SidebarInput
+              type="search"
+              aria-label={t('Search menu...')}
               placeholder={t('Search menu...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 group-data-[collapsible=icon]:hidden border-sidebar-border focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary"
+              className="h-8 border-sidebar-border bg-background/70 pl-8 text-[13px] group-data-[collapsible=icon]:hidden focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
             />
           </div>
         </div>

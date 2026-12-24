@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from './card';
 import { Input } from './input';
 import { Button } from './button';
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';
-import { ArrowUpDown, ArrowUp, ArrowDown, Search, ChevronLeft, ChevronRight, Calendar } from "lucide-react";
+import { ArrowUpDown, ArrowUp, ArrowDown, Search, ChevronLeft, ChevronRight, Calendar, Inbox } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatDate } from '@/utils/helpers';
@@ -113,32 +113,35 @@ export function DataTable<T = any>({
     );
   }, [data, searchTerm, columns, searchable]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / pageSize));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+
   const paginatedData = useMemo(() => {
     if (!showPagination) return filteredData;
-    const startIndex = (currentPage - 1) * pageSize;
+    const startIndex = (safeCurrentPage - 1) * pageSize;
     return filteredData.slice(startIndex, startIndex + pageSize);
-  }, [filteredData, currentPage, pageSize, showPagination]);
-
-  const totalPages = Math.ceil(filteredData.length / pageSize);
+  }, [filteredData, safeCurrentPage, pageSize, showPagination]);
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
   };
 
   return (
     <Card className={className}>
       {searchable && (
-        <CardHeader className="pb-4">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+        <CardHeader className="pb-3">
+          <div className="relative" role="search">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <Input
+              type="search"
+              aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="pl-10"
+              className="pl-9"
             />
           </div>
         </CardHeader>
@@ -154,17 +157,25 @@ export function DataTable<T = any>({
               {columns.map((column) => (
                 <TableHead
                   key={column.key}
-                  className={cn(
-                    "font-bold bg-gray-100 dark:bg-gray-800 dark:text-gray-200",
-                    column.sortable ? 'cursor-pointer' : '',
-                    column.className || ''
-                  )}
-                  onClick={() => handleSort(column.key, column.sortable)}
+                  aria-sort={
+                    column.sortable && sortKey === column.key
+                      ? sortDirection === 'asc' ? 'ascending' : 'descending'
+                      : undefined
+                  }
+                  className={cn(column.className || '')}
                 >
-                  <div className="flex items-center gap-2">
-                    {column.header}
-                    {column.sortable && getSortIcon(column.key)}
-                  </div>
+                  {column.sortable ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSort(column.key, column.sortable)}
+                      className="inline-flex w-full cursor-pointer items-center gap-1.5 rounded-sm text-left uppercase tracking-wider transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                    >
+                      <span>{column.header}</span>
+                      {getSortIcon(column.key)}
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5">{column.header}</span>
+                  )}
                 </TableHead>
               ))}
             </TableRow>
@@ -196,13 +207,21 @@ export function DataTable<T = any>({
                 );
               })
             ) : (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={columns.length} className="h-32 text-center">
                   {emptyState || (
-                    <div className="flex flex-col items-center justify-center text-center">
-                      <p className="text-muted-foreground">
+                    <div className="flex flex-col items-center justify-center gap-2 text-center">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                        <Inbox className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <p className="text-sm font-medium text-foreground">
                         {searchTerm ? 'No results found' : 'No data available'}
                       </p>
+                      {searchTerm && (
+                        <p className="text-xs text-muted-foreground">
+                          Try a different search term or clear the filter.
+                        </p>
+                      )}
                     </div>
                   )}
                 </TableCell>
@@ -213,20 +232,22 @@ export function DataTable<T = any>({
         </div>
       </CardContent>
       {showPagination && totalPages > 1 && (
-        <CardContent className="pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-muted-foreground sm:text-sm">
-              Showing {((currentPage - 1) * pageSize) + 1} to {Math.min(currentPage * pageSize, filteredData.length)} of {filteredData.length} results
+        <CardContent className="border-t border-border/60 pt-3 sm:pt-3">
+          <nav aria-label="Table pagination" className="flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs text-muted-foreground tabular-nums sm:text-sm" aria-live="polite">
+              Showing {((safeCurrentPage - 1) * pageSize) + 1} to {Math.min(safeCurrentPage * pageSize, filteredData.length)} of {filteredData.length} results
             </div>
             <div className="flex items-center gap-1 sm:gap-2">
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
+                onClick={() => handlePageChange(safeCurrentPage - 1)}
+                disabled={safeCurrentPage === 1}
+                aria-label="Previous page"
                 className="px-2 sm:px-3"
               >
-                <ChevronLeft className="h-4 w-4 sm:mr-2" />
+                <ChevronLeft className="h-4 w-4 sm:mr-1" />
                 <span className="hidden sm:inline">Previous</span>
               </Button>
               <div className="flex items-center gap-1">
@@ -234,18 +255,21 @@ export function DataTable<T = any>({
                   .filter(page =>
                     page === 1 ||
                     page === totalPages ||
-                    (page >= currentPage - 1 && page <= currentPage + 1)
+                    (page >= safeCurrentPage - 1 && page <= safeCurrentPage + 1)
                   )
                   .map((page, index, array) => (
                     <React.Fragment key={page}>
                       {index > 0 && array[index - 1] !== page - 1 && (
-                        <span key={`ellipsis-${page}`} className="px-2 text-muted-foreground">...</span>
+                        <span key={`ellipsis-${page}`} className="px-1.5 text-muted-foreground" aria-hidden="true">...</span>
                       )}
                       <Button
-                        variant={currentPage === page ? "default" : "outline"}
+                        type="button"
+                        variant={safeCurrentPage === page ? "default" : "outline"}
                         size="sm"
                         onClick={() => handlePageChange(page)}
-                        className="w-8 h-8 p-0"
+                        aria-label={`Page ${page}`}
+                        aria-current={safeCurrentPage === page ? "page" : undefined}
+                        className="h-8 w-8 p-0"
                       >
                         {page}
                       </Button>
@@ -254,17 +278,19 @@ export function DataTable<T = any>({
                 }
               </div>
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
+                onClick={() => handlePageChange(safeCurrentPage + 1)}
+                disabled={safeCurrentPage === totalPages}
+                aria-label="Next page"
                 className="px-2 sm:px-3"
               >
                 <span className="hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4 sm:ml-2" />
+                <ChevronRight className="h-4 w-4 sm:ml-1" />
               </Button>
             </div>
-          </div>
+          </nav>
         </CardContent>
       )}
     </Card>

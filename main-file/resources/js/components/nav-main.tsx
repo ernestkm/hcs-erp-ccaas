@@ -4,9 +4,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { ChevronDown } from 'lucide-react';
 import { NavItem } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 export function NavMain({ items = [], searchQuery = "" }: { items: NavItem[], searchQuery?: string }) {
     const page = usePage();
+    const { t } = useTranslation();
 
     // Filter items based on search query
     const filterItems = (items: NavItem[], query: string): NavItem[] => {
@@ -120,7 +122,7 @@ export function NavMain({ items = [], searchQuery = "" }: { items: NavItem[], se
                                                                                     data-current={isSubSubActive}
                                                                                     className="text-sm"
                                                                                 >
-                                                                                    <Link href={subSubItem.href!}>
+                                                                                    <Link href={subSubItem.href!} aria-current={isSubSubActive ? 'page' : undefined}>
                                                                                         {subSubItem.icon && <subSubItem.icon className="h-3 w-3" />}
                                                                                         <span>{subSubItem.title}</span>
                                                                                     </Link>
@@ -143,7 +145,7 @@ export function NavMain({ items = [], searchQuery = "" }: { items: NavItem[], se
                                                     isActive={subItemActive}
                                                     data-current={subItemActive}
                                                 >
-                                                    <Link href={subItem.href!}>
+                                                    <Link href={subItem.href!} aria-current={subItemActive ? 'page' : undefined}>
                                                         {subItem.icon && <subItem.icon className="h-4 w-4" />}
                                                         <span>{subItem.title}</span>
                                                     </Link>
@@ -215,7 +217,7 @@ export function NavMain({ items = [], searchQuery = "" }: { items: NavItem[], se
                     data-current={false}
                     tooltip={item.title}
                 >
-                    <Link href={item.href!}>
+                    <Link href={item.href!} aria-current={shouldBeActive ? 'page' : undefined}>
                         {item.icon && <item.icon />}
                         <span>{item.title}</span>
                     </Link>
@@ -245,9 +247,15 @@ export function NavMain({ items = [], searchQuery = "" }: { items: NavItem[], se
     if (searchQuery) {
         return (
             <SidebarGroup>
-                <SidebarMenu>
-                    {filteredItems.map(item => renderMenuItem(item))}
-                </SidebarMenu>
+                {filteredItems.length > 0 ? (
+                    <SidebarMenu>
+                        {filteredItems.map(item => renderMenuItem(item))}
+                    </SidebarMenu>
+                ) : (
+                    <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+                        {t('No menu items found')}
+                    </p>
+                )}
             </SidebarGroup>
         );
     }

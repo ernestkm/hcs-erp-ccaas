@@ -68,6 +68,12 @@ function AuthenticatedLayoutContent({
             dir={settings.layoutDirection === 'rtl' ? 'rtl' : 'ltr'}
             style={{ direction: settings.layoutDirection === 'rtl' ? 'rtl' : 'ltr' }}
         >
+        <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+        >
+            {t('Skip to main content')}
+        </a>
         <SidebarProvider defaultOpen={true}>
             <AppSidebar />
 
@@ -76,12 +82,12 @@ function AuthenticatedLayoutContent({
                 dir={settings.layoutDirection === 'rtl' ? 'rtl' : 'ltr'}
             >
                 <header
-                    className={`sticky top-0 z-20 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 flex h-auto min-h-12 shrink-0 items-center gap-2 px-3 py-2 border-b border-border/70 mb-2 justify-between sm:h-12 sm:px-6 lg:px-8 xl:px-12 sm:py-1`}
+                    className={`sticky top-0 z-20 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 flex h-auto min-h-12 shrink-0 items-center gap-2 border-b border-border/60 px-3 py-2 mb-2 justify-between sm:h-12 sm:px-6 sm:py-1 lg:px-8 xl:px-12`}
                     >
                     {/* Sidebar + Breadcrumb */}
                     <div className={`flex items-center gap-2`} >
                         {/* SidebarTrigger */}
-                        <SidebarTrigger className="ltr:-ml-1 rtl:-mr-1" />
+                        <SidebarTrigger className="h-8 w-8 ltr:-ml-1 rtl:-mr-1" />
 
                         {/* Separator */}
                         <Separator orientation="vertical" className="ltr:mr-2 rtl:ml-2 h-4 hidden md:block" />
@@ -171,13 +177,13 @@ function AuthenticatedLayoutContent({
                     </div>
                 </header>
 
-                <main className="px-2.5 sm:px-6 lg:px-8 xl:px-12 pt-2 pb-5 h-full">
+                <main id="main-content" tabIndex={-1} className="h-full px-2.5 pt-2 pb-5 focus:outline-none sm:px-6 lg:px-8 xl:px-12">
                     {pageTitle && (
-                        <div className="flex items-center justify-between mb-3 gap-x-4 gap-y-2 sm:mb-4 sm:gap-3" dir={settings.layoutDirection}>
+                        <div className="mb-3 flex items-center justify-between gap-x-4 gap-y-2 sm:mb-4 sm:gap-3" dir={settings.layoutDirection}>
                             <div className="min-w-0">
-                                <h1 className="text-lg font-semibold text-foreground break-words sm:text-xl">{pageTitle}</h1>
+                                <h1 className="font-display text-xl font-semibold tracking-tight text-foreground break-words sm:text-2xl">{pageTitle}</h1>
                                 {pageDescription && (
-                                    <p className="hidden sm:flex text-sm text-muted-foreground mt-1">{pageDescription}</p>
+                                    <p className="mt-1 hidden text-sm text-muted-foreground sm:flex">{pageDescription}</p>
                                 )}
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -186,7 +192,7 @@ function AuthenticatedLayoutContent({
                                         <TooltipProvider>
                                             <Tooltip delayDuration={0}>
                                                 <TooltipTrigger asChild>
-                                                    <Button size="sm" variant="outline" className="flex items-center gap-2 h-8 px-3 md:hidden" onClick={() => router.visit(backUrl)}>
+                                                    <Button size="sm" variant="outline" aria-label={t('Back')} className="flex items-center gap-2 h-8 px-3 md:hidden" onClick={() => router.visit(backUrl)}>
                                                         <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
                                                     </Button>
                                                 </TooltipTrigger>

@@ -123,23 +123,29 @@ export default function CookieConsent({ settings }: CookieConsentProps) {
 
   return (
     <div className="fixed bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 z-50 w-[95vw] sm:w-[90vw] md:w-[750px] lg:w-[900px] max-h-[90vh] overflow-y-auto">
-      <div className="bg-background border border-border rounded-xl shadow-2xl backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="cookie-consent-title"
+        className="bg-background border border-border rounded-xl shadow-2xl backdrop-blur-sm"
+      >
         <div className="flex items-center justify-between p-3 sm:p-4 border-b border-border/50">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="p-1.5 bg-primary/10 rounded-lg shrink-0">
-              <Cookie className="h-4 w-4 text-primary" />
+              <Cookie className="h-4 w-4 text-primary" aria-hidden="true" />
             </div>
-            <h3 className="font-semibold text-sm sm:text-base truncate">
+            <h3 id="cookie-consent-title" className="font-display font-semibold text-sm sm:text-base truncate">
               {settings.cookieTitle || t('Cookie Consent')}
             </h3>
           </div>
           <Button
             variant="ghost"
             size="sm"
+            aria-label={t('Close')}
             className="h-7 w-7 p-0 shrink-0 hover:bg-muted"
             onClick={() => setIsVisible(false)}
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
 
@@ -175,13 +181,13 @@ export default function CookieConsent({ settings }: CookieConsentProps) {
             </div>
 
             <div className="flex flex-col sm:flex-col gap-2 w-full sm:w-auto sm:min-w-[140px] shrink-0">
-              <Button size="sm" onClick={handleAcceptAll} className="w-full bg-green-600 hover:bg-green-700">
+              <Button type="button" size="sm" onClick={handleAcceptAll} className="w-full">
                 {t('Accept All')}
               </Button>
-              <Button size="sm" variant="outline" onClick={handleAcceptSelected} className="w-full">
+              <Button type="button" size="sm" variant="outline" onClick={handleAcceptSelected} className="w-full">
                 {t('Accept Selected')}
               </Button>
-              <Button size="sm" variant="destructive" onClick={handleReject} className="w-full">
+              <Button type="button" size="sm" variant="ghost" onClick={handleReject} className="w-full">
                 {t('Reject')}
               </Button>
             </div>

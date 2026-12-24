@@ -126,12 +126,47 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   filter/form fields, kanban map keys, CTA-section errors and settings sort
   callbacks bring it to **158**.
 
+## UI UX Pro Max pass (2026-12-24)
+
+- Installed/synced the `ui-ux-pro-max` skill to `/root/.agents/skills/ui-ux-pro-max`
+  (upstream `nextlevelbuilder/ui-ux-pro-max-skill`), validated its data files,
+  and persisted the HCS ERP design system in `design-system/hcs-erp/MASTER.md`.
+- Reconciled the generated system with HCS brand tokens: blue primary
+  `#1570D0`, ring/secondary `#198CFF`, amber accent, Outfit body + Sora headings,
+  density-8 operational layout, and component specs rewritten to HCS values.
+- Applied guidance to the shared UI layer:
+  - `button.tsx`: denser 36/32/40px heights, active states, 150ms reduced-motion-safe
+    transitions, focus-visible rings.
+  - `card.tsx`: compact `p-4 sm:p-5` padding, display-font titles, 200ms shadow
+    transition.
+  - `input.tsx`: hover border, `aria-invalid` styling, destructive error ring.
+  - `table.tsx` / `data-table.tsx`: tabular numerals, sticky compact uppercase
+    headers, real sort `<button>`s with `aria-sort`, search landmark and label,
+    improved empty state, accessible pagination (`nav`, `aria-current`).
+  - `pagination.tsx`: clamped page bounds, guards against empty results
+    (fixes "Showing to of 0 results" → "Showing 0 of 0 results"), aria labels.
+  - `authenticated-layout.tsx`: skip-to-main link, `#main-content` landmark,
+    sticky translucent header, Sora page titles, labelled back button.
+  - `app-sidebar.tsx` / `nav-main.tsx` / `nav-user.tsx`: labelled search and
+    logo links, `aria-current` on active nav links, empty search state.
+  - `dashboard.tsx`: branded HCS hero, clickable module cards with focus rings,
+    reduced-motion-safe hover affordances.
+  - `app.css`: HCS sidebar tokens, body Outfit + Sora headings, selection/focus
+    styles, `prefers-reduced-motion` overrides.
+  - `cookie-consent.tsx`: primary-brand actions (no loud green/red), dialog role,
+    labelled close button.
+
 ## Smoke checks
 
 - 2026-12-23, company session, headless Chromium console capture:
   `/dashboard/account`, `/product-service/items`, `/crm/leads`,
   `/support-tickets` all loaded with **0 console errors/exceptions** and
   titles ending in `HCS ERP`.
+- 2026-12-24, after the UI UX Pro Max pass: `/dashboard/account`,
+  `/product-service/items`, `/crm/leads`, `/support-tickets` (desktop + mobile
+  dashboard) loaded with **0 console errors**. Computed styles confirm
+  `Outfit` body, `Sora` headings/titles, 12px uppercase table headers, skip link
+  and `#main-content` present, and `Showing 0 of 0 results` on empty tables.
 
 ## Verification gates per change
 
@@ -169,6 +204,7 @@ php artisan route:find-duplicates
 | 2026-12-23 | HCS tokens/fonts, HCS ERP name fallbacks, auth logo, favicon, DB title/footer, `APP_NAME` | erpdev `/var/www/clients/client1/web4/web/main-file` | `/root/erpdeploy-backup/20261223-124355` (includes `public/build` and `.env`) |
 | 2026-12-23 | HCS wordmark/favicon in storage media, sticky translucent header, sidebar fallback + search label | same | same backup (media + shell files + `public/build`) |
 | 2026-12-23 | Shared UI primitives (button/card/input/table) and branded fallback dashboard | same | same backup (source files + `public/build`) |
+| 2026-12-24 | UI UX Pro Max pass: CSS tokens/base, shared primitives, data-table, pagination, cookie consent, layout/sidebar/nav, dashboard | same | `/root/erpdeploy-backup/20261224-120737` |
 
 The deploy copied the changed files, rebuilt assets on the server (`npm run build`), cleared the app/config cache, and updated `APP_NAME` in the deployed `.env`. It was not a git commit or push.
 
