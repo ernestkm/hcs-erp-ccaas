@@ -21,7 +21,7 @@ interface EditProps {
 
 export default function Edit({ banktransfer, onSuccess }: EditProps) {
     const { t } = useTranslation();
-    const { bankaccounts } = usePage().props as { bankaccounts: BankAccount[] };
+    const { bankaccounts } = usePage().props as unknown as { bankaccounts: BankAccount[] };
 
     const { data, setData, put, processing, errors } = useForm({
         transfer_date: banktransfer.transfer_date,

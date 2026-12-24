@@ -46,7 +46,7 @@ export default function CustomerBalance({ financialYear }: any) {
                     </div>
                     <div className="flex items-end">
                         <label className="flex items-center gap-2 cursor-pointer mb-2">
-                            <Checkbox checked={showZeroBalances} onCheckedChange={setShowZeroBalances} />
+                            <Checkbox checked={showZeroBalances} onCheckedChange={(checked) => setShowZeroBalances(!!checked)} />
                             <span className="text-sm">{t('Show Zero Balances')}</span>
                         </label>
                     </div>

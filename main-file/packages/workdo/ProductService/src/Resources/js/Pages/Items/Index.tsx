@@ -137,7 +137,7 @@ export default function Index() {
             render: (value: string, item: Item) => (
                 <div className="flex items-center gap-3">
                     <div className="w-12 h-12 flex-shrink-0 overflow-hidden rounded-lg">
-                        {renderImage(item.image, 'sm')}
+                        {renderImage(item.image || '', 'sm')}
                     </div>
                     <div className="min-w-0">
                         <p className="font-semibold text-sm text-gray-900 dark:text-gray-100 truncate">{value}</p>
@@ -473,7 +473,7 @@ export default function Index() {
                                                             {t(item.type)}
                                                         </BadgeUI>
                                                         <BadgeUI className="bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-950/30 dark:text-blue-400 dark:ring-blue-800 font-normal" icon={ShoppingCart}>
-                                                            {Math.floor(item.total_quantity) || 0}
+                                                            {Math.floor(item.total_quantity || 0) || 0}
                                                         </BadgeUI>
                                                     </div>
                                                     {/* Prices */}

@@ -24,6 +24,7 @@ interface Category {
 }
 
 interface CategoriesIndexProps {
+    [key: string]: unknown;
     categories: Category[];
     auth: {
         user: {

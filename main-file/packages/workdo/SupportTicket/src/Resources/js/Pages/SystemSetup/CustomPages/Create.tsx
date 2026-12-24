@@ -74,7 +74,6 @@ export default function Create({ onSuccess }: CreateProps) {
                         onChange={(content) => setData('contents', content)}
                         placeholder={t('Enter page contents')}
                         className="[&_.ProseMirror]:min-h-[300px]"
-                        required
                     />
                     <InputError message={errors.contents} />
                 </div>

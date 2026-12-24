@@ -50,7 +50,7 @@ export default function Create({ onSuccess }: CreateFAQProps) {
         <div>
           <Label htmlFor="description" required>{t('Answer')}</Label>
           <RichTextEditor
-            value={data.description}
+            content={data.description}
             onChange={(value) => setData('description', value)}
             placeholder={t('Enter FAQ answer')}
           />

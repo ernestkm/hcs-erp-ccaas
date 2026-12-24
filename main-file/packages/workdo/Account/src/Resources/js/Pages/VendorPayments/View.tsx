@@ -243,7 +243,7 @@ export default function View({ payment }: VendorPaymentViewProps) {
                                     <div className="flex justify-between items-center text-sm text-muted-foreground">
                                         <span>{t('Total Debit Notes Applied')}</span>
                                         <span className="font-semibold text-red-600 dark:text-red-400">
-                                            - {formatCurrency(payment.debit_note_applications.reduce((sum, app) => sum + parseFloat(app.applied_amount || '0'), 0))}
+                                            - {formatCurrency(payment.debit_note_applications.reduce((sum, app) => sum + parseFloat(String(app.applied_amount || '0')), 0))}
                                         </span>
                                     </div>
                                 )}

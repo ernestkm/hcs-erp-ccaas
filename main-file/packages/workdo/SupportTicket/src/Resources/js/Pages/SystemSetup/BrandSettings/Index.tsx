@@ -13,6 +13,7 @@ import { getImagePath } from '@/utils/helpers';
 import SystemSetupSidebar from '../SystemSetupSidebar';
 
 interface SettingsProps {
+    [key: string]: unknown;
     settings: {
         logo_dark: string;
         favicon: string;

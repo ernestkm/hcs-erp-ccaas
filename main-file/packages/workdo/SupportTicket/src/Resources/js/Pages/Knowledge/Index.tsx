@@ -39,6 +39,7 @@ interface Category {
 }
 
 interface Props {
+    [key: string]: unknown;
   knowledge: {
     data: Knowledge[];
     links: any;
@@ -476,7 +477,7 @@ export default function Index() {
             {knowledge.data.length > 0 && (
               <CardContent className="p-2.5 border-t bg-gray-50/30 sm:px-6 sm:py-3">
                 <Pagination
-                  data={knowledge || { data: [], links: [], meta: {} }}
+                  data={{ ...(knowledge ?? { data: [], links: [], meta: {} }), ...(knowledge?.meta ?? {}) }}
                   routeName="support-ticket-knowledge.index"
                   filters={{ ...filters, per_page: perPage, sort: sortField, direction: sortDirection }}
                 />

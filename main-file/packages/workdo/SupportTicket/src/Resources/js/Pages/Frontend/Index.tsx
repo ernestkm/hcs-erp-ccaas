@@ -28,6 +28,7 @@ interface Category {
 }
 
 interface IndexProps {
+    [key: string]: unknown;
     categories: Category[];
     settings: {
         faq_is_on: string;
@@ -225,7 +226,7 @@ export default function Index() {
                                         </Label>
                                         <MediaPicker
                                             value={data.attachments}
-                                            onChange={(files) => setData('attachments', files)}
+                                            onChange={(files) => setData('attachments', files as any)}
                                             placeholder={t('Select files to attach')}
                                             multiple
                                             className={errors.attachments ? 'border-red-500' : ''}
@@ -238,7 +239,7 @@ export default function Index() {
                                 <div>
                                     <Label htmlFor="description" className="block text-gray-700 font-medium mb-2">{t('Description')}</Label>
                                     <RichTextEditor
-                                        value={data.description}
+                                        content={data.description}
                                         onChange={(value) => setData('description', value)}
                                         placeholder={t('Please describe your issue in detail...')}
                                     />

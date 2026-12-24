@@ -14,13 +14,13 @@ export interface Item {
     purchase_price?: number;
     quantity?: number;
     total_quantity?: number;
-    type?: string;
+    type: string;
     category?: Category;
     unit_relation?: {
         unit_name: string;
     };
     image?: string;
-    images?: string[];
+    images?: string[] | string;
     custom_fields?: Record<string, unknown>;
     has_warranty?: number;
     warranty_type?: string;
@@ -30,24 +30,24 @@ export interface Item {
 
 export interface ItemFormData {
     name: string;
-    sku?: string;
-    tax_ids?: string[];
-    category_id?: string;
-    description?: string;
-    long_description?: string;
-    sale_price?: string;
-    purchase_price?: string;
-    unit?: string;
-    quantity?: string;
-    image?: string;
-    images?: string[];
-    warehouse_id?: string;
-    type?: string;
-    custom_fields?: Record<string, unknown>;
-    has_warranty?: number;
-    warranty_type?: string;
-    warranty_duration?: string;
-    warranty_terms?: string;
+    sku: string;
+    tax_ids: string[];
+    category_id: string;
+    description: string;
+    long_description: string;
+    sale_price: string;
+    purchase_price: string;
+    unit: string;
+    quantity: string;
+    image: string;
+    images: string[];
+    warehouse_id: string;
+    type: string;
+    custom_fields: Record<string, unknown>;
+    has_warranty: number;
+    warranty_type: string;
+    warranty_duration: string;
+    warranty_terms: string;
 }
 
 export interface Tax {
@@ -59,7 +59,7 @@ export interface Tax {
 export interface Category {
     id: number;
     name: string;
-    type?: string;
+    type: string;
 }
 
 export interface Unit {

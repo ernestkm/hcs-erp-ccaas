@@ -1,9 +1,5 @@
 import { GraduationCap } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const trainingCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Training'),

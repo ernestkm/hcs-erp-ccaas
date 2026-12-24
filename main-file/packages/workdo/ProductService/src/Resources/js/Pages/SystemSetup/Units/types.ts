@@ -5,6 +5,7 @@ export interface Unit {
 }
 
 export interface UnitsIndexProps {
+    [key: string]: unknown;
     units: Unit[];
     auth: {
         user: {

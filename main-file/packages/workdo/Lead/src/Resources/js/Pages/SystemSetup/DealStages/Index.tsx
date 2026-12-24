@@ -46,7 +46,7 @@ export default function Index() {
     };
 
     // Filter stages by active pipeline
-    const filteredStages = dealstages.filter((stage: DealStage) => stage.pipeline_id === activePipeline);
+    const filteredStages = dealstages.data.filter((stage: DealStage) => stage.pipeline_id === activePipeline);
 
     const updateStageOrder = (newOrder: number[]) => {
         router.post(route('lead.deal-stages.update-order'), {
@@ -150,7 +150,7 @@ export default function Index() {
                                 {pipelines.length > 0 && (
                                     <div className="flex flex-wrap gap-1 border-b border-border mb-6">
                                         {pipelines.map((pipeline: any) => {
-                                            const count = dealstages.filter((s: DealStage) => s.pipeline_id === pipeline.id).length;
+                                            const count = dealstages.data.filter((s: DealStage) => s.pipeline_id === pipeline.id).length;
                                             return (
                                                 <button
                                                     key={pipeline.id}

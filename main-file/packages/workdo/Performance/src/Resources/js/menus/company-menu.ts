@@ -1,10 +1,6 @@
 
 import { TrendingUp } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const performanceCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Performance'),

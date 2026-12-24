@@ -69,7 +69,7 @@ export default function Create({ onSuccess }: CreateDealProps) {
                 <div>
                     <PhoneInputComponent
                         label={t('Phone No')}
-                        value={data.phone}
+                        value={data.phone || ''}
                         onChange={(value) => setData('phone', value || '')}
                         error={errors.phone}
                     />

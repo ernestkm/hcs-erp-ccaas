@@ -1,9 +1,5 @@
 import { FolderKanban } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const projectCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Project Dashboard'),

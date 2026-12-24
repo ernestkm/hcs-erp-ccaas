@@ -6,6 +6,7 @@ export interface Tax {
 }
 
 export interface TaxesIndexProps {
+    [key: string]: unknown;
     taxes: Tax[];
     auth: {
         user: {

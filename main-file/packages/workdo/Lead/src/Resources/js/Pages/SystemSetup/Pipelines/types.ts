@@ -1,4 +1,4 @@
-import { PaginatedData, ModalState, AuthContext, CreateProps, EditProps } from '@/types/common';
+import { PaginatedData, ModalState, AuthContext, CreateProps } from '@/types/common';
 
 export interface Pipeline {
     id: number;
@@ -13,7 +13,9 @@ export interface PipelineFormData {
 export interface CreatePipelineProps extends CreateProps {
 }
 
-export interface EditPipelineProps extends EditProps<Pipeline> {
+export interface EditPipelineProps {
+    pipeline: Pipeline;
+    onSuccess: () => void;
 }
 
 export type PaginatedPipelines = PaginatedData<Pipeline>;

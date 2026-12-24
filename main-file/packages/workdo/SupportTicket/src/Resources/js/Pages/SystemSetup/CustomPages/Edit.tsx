@@ -14,7 +14,7 @@ interface CustomPage {
     title: string;
     slug: string;
     enable_page_footer: string;
-    contents: string;
+    contents?: string;
     description: string;
 }
 
@@ -89,7 +89,6 @@ export default function Edit({ customPage, onSuccess }: EditProps) {
                         onChange={(content) => setData('contents', content)}
                         placeholder={t('Enter page contents')}
                         className="[&_.ProseMirror]:min-h-[300px]"
-                        required
                     />
                     <InputError message={errors.contents} />
                 </div>

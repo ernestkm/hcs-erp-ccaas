@@ -17,7 +17,7 @@ interface Revenue {
     reference_number: string;
     status: 'draft' | 'approved' | 'posted';
     approved_by: { id: number; name: string; email: string; avatar: string } | null;
-    creator: { id: number; name: string };
+    creator?: { id: number; name: string };
     created_at: string;
 }
 

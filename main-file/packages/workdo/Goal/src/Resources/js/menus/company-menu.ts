@@ -1,10 +1,6 @@
 
 import { Target } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const goalCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Goal'),

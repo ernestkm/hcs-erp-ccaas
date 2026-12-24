@@ -33,6 +33,7 @@ interface Warehouse {
 }
 
 interface StockIndexProps {
+    [key: string]: unknown;
     stocks: {
         data: StockItem[];
         current_page: number;
@@ -215,7 +216,7 @@ export default function Index() {
         <TooltipProvider>
             <AuthenticatedLayout
                 breadcrumbs={[
-                    { label: t('Product & Service'), url: route('product-service.items.index'), onClick: () => router.visit(route('product-service.items.index')) },
+                    { label: t('Product & Service'), url: route('product-service.items.index') },
                     { label: t('Product Stock') }
                 ]}
                 pageTitle={t('Product Stock')}

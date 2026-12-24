@@ -71,6 +71,7 @@ interface PaginatedHistory {
 }
 
 interface ShowProps {
+    [key: string]: unknown;
     chartofaccount: ChartOfAccount;
     history: PaginatedHistory;
     calculatedBalance: number;

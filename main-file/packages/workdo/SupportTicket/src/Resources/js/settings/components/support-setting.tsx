@@ -147,7 +147,7 @@ export default function SupportSettings({ userSettings, fields: initialFields, a
       settings: {
         ...settings,
         fields: fields
-      }
+      } as any
     }, {
       preserveScroll: true,
       onSuccess: () => {
@@ -296,7 +296,7 @@ export default function SupportSettings({ userSettings, fields: initialFields, a
                         <Select
                           value={field.type}
                           onValueChange={(value) => updateField(index, { type: value })}
-                          disabled={!canEdit || (field.custom_id && field.custom_id <= 6)}
+                          disabled={!canEdit || !!(field.custom_id && field.custom_id <= 6)}
                         >
                           <SelectTrigger>
                             <SelectValue />

@@ -1,9 +1,5 @@
 import { Clock } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const timesheetCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Timesheet'),

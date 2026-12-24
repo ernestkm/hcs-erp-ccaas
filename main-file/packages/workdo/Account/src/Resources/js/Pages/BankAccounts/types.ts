@@ -3,6 +3,8 @@ import { PaginatedData, ModalState, AuthContext } from '@/types/common';
 export interface ChartOfAccount {
     id: number;
     name: string;
+    account_code?: string;
+    account_name?: string;
 }
 
 export interface BankAccount {

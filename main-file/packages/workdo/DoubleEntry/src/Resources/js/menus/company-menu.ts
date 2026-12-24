@@ -1,9 +1,5 @@
 import { BookOpen } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const doubleentryCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Double Entry'),

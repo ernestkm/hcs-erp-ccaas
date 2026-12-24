@@ -68,6 +68,7 @@ interface RevenueFilters {
 }
 
 interface RevenueIndexProps {
+    [key: string]: unknown;
     revenues: {
         data: Revenue[];
         current_page: number;
@@ -87,6 +88,7 @@ interface RevenueIndexProps {
         approved: number;
         posted: number;
     };
+    filters?: RevenueFilters;
     auth: any;
 }
 
@@ -564,7 +566,7 @@ export default function Index() {
 
                 <CardContent className="p-2.5 sm:px-4 sm:py-3 border-t bg-gray-50/30 dark:bg-gray-900/20">
                     <Pagination
-                        data={revenues}
+                        data={{ ...revenues, ...revenues.meta }}
                         routeName="account.revenues.index"
                         filters={{ ...filters, per_page: perPage }}
                     />

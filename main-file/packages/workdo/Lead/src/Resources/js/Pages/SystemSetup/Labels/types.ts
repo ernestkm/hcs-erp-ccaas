@@ -1,4 +1,9 @@
-import { PaginatedData, ModalState, AuthContext, CreateProps, EditProps } from '@/types/common';
+import { PaginatedData, ModalState, AuthContext, CreateProps } from '@/types/common';
+
+export interface Pipeline {
+    id: number;
+    name: string;
+}
 
 export interface Label {
     id: number;
@@ -20,7 +25,9 @@ export interface CreateLabelProps extends CreateProps {
     defaultPipelineId?: number;
 }
 
-export interface EditLabelProps extends EditProps<Label> {
+export interface EditLabelProps {
+    label: Label;
+    onSuccess: () => void;
     pipelines: any[];
 }
 

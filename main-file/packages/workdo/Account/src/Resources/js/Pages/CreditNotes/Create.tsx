@@ -34,6 +34,7 @@ interface CreditNoteItem {
 }
 
 interface CreateProps {
+    [key: string]: unknown;
     customers: Array<{id: number; name: string}>;
     products: Product[];
 }

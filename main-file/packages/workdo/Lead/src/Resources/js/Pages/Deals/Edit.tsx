@@ -50,7 +50,7 @@ export default function EditDeal({ deal, onSuccess }: EditDealProps) {
     const dealNameAI = useFormFields('aiField', data, setData, errors, 'edit', 'name', 'Deal Name', 'lead', 'deal');
     const customFields = useFormFields('getCustomFields', { ...data, module: 'Lead', sub_module: 'Deal', id: deal.id }, setData, errors, 'edit', t);
     const [notesEditorKey, setNotesEditorKey] = useState(0);
-    const dealNotesAI = useFormFields('aiField', data, (field, value) => {
+    const dealNotesAI = useFormFields('aiField', data, (field: string, value: string) => {
         setData('notes', value);
         setNotesEditorKey(prev => prev + 1);
     }, errors, 'edit', 'notes', 'Notes', 'lead', 'deal');
@@ -58,7 +58,7 @@ export default function EditDeal({ deal, onSuccess }: EditDealProps) {
 
     useEffect(() => {
         if (data.pipeline_id) {
-            const pipelineStages = stages?.filter(stage => stage.pipeline_id?.toString() === data.pipeline_id) || [];
+            const pipelineStages = stages?.filter((stage: any) => stage.pipeline_id?.toString() === data.pipeline_id) || [];
             setFilteredStages(pipelineStages);
         } else {
             setFilteredStages(stages || []);

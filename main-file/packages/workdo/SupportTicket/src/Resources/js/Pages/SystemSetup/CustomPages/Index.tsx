@@ -22,10 +22,12 @@ interface CustomPage {
     title: string;
     slug: string;
     description: string;
+    contents?: string;
     enable_page_footer: string;
 }
 
 interface CustomPagesProps {
+    [key: string]: unknown;
     customPages: CustomPage[];
     auth: any;
     actualUserSlug: string;

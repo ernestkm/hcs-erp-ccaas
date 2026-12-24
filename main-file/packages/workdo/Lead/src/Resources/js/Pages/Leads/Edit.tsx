@@ -36,8 +36,8 @@ export default function EditLead({ lead, sources: propSources, products: propPro
     const subjectAI = useFormFields('aiField', data, setData, errors, 'edit', 'subject', 'Subject', 'lead', 'lead');
     const customFields = useFormFields('getCustomFields', { ...data, module: 'Lead', sub_module: 'Lead', id: lead.id }, setData, errors, 'edit', t);
     const [notesEditorKey, setNotesEditorKey] = useState(0);
-    const notesAI = useFormFields('aiField', data, (field, value) => {
-        setData(field, value);
+    const notesAI = useFormFields('aiField', data, (field: string, value: string) => {
+        setData(field as keyof LeadFormData, value as any);
         setNotesEditorKey(prev => prev + 1);
     }, errors, 'edit', 'notes', 'Notes', 'lead', 'lead');
 
@@ -146,7 +146,7 @@ export default function EditLead({ lead, sources: propSources, products: propPro
                     <div>
                         <PhoneInputComponent
                             label={t('Phone No')}
-                            value={data.phone}
+                            value={data.phone || ''}
                             onChange={(value) => setData('phone', value || '')}
                             error={errors.phone}
                         />

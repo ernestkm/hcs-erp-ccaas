@@ -83,6 +83,7 @@ export interface VendorPaymentFilters {
     vendor_id: string;
     status: string;
     search: string;
+    bank_account_id: string;
     year?: number;
     month?: number;
 }
@@ -91,6 +92,7 @@ export type PaginatedVendorPayments = PaginatedData<VendorPayment>;
 export type VendorPaymentModalState = ModalState<VendorPayment>;
 
 export interface VendorPaymentsIndexProps {
+    [key: string]: unknown;
     payments: PaginatedVendorPayments;
     vendors: Vendor[];
     bankAccounts: BankAccount[];

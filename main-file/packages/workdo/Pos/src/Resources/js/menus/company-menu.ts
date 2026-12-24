@@ -1,9 +1,5 @@
 import { Store } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const posCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('POS Dashboard'),

@@ -25,7 +25,7 @@ interface Label {
 
 export default function DealLabelView({ deal, onSuccess }: DealLabelViewProps) {
     const { t } = useTranslation();
-    const { labels } = usePage().props as { labels: Label[] };
+    const { labels } = usePage().props as unknown as { labels: Label[] };
     
     // Filter labels for current deal's pipeline only
     const pipelineLabels = labels?.filter(label => label.pipeline_id === deal.pipeline_id) || [];
@@ -33,7 +33,7 @@ export default function DealLabelView({ deal, onSuccess }: DealLabelViewProps) {
         const selected: {[key: number]: boolean} = {};
         if (deal.labels) {
             const labelIds = deal.labels.split(',').map(Number).filter(Boolean);
-            labelIds.forEach(id => {
+            labelIds.forEach((id: number) => {
                 selected[id] = true;
             });
         }

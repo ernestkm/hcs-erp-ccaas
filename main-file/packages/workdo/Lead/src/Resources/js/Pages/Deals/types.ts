@@ -70,19 +70,19 @@ export interface Deal {
 export interface CreateDealFormData {
     name: string;
     price: string;
-    pipeline_id: string;
-    stage_id: string;
-    group_id: string;
-    sources: string[];
-    products: string[];
-    notes: string;
-    labels: any;
-    phone: string;
-    permissions: string[];
-    status: string;
-    is_active: boolean;
-    creator_id: string;
-    client_id: string[];
+    pipeline_id?: string;
+    stage_id?: string;
+    group_id?: string;
+    sources?: string[];
+    products?: string[];
+    notes?: string;
+    labels?: any;
+    phone?: string;
+    permissions?: string[];
+    status?: string;
+    is_active?: boolean;
+    creator_id?: string;
+    client_id?: string[];
     clients: string[];
 }
 

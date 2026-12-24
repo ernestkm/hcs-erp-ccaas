@@ -61,7 +61,7 @@ export default function Show() {
     const { t } = useTranslation();
     const { item } = usePage<ShowItemPageProps>().props;
     const videoHubButtons = usePageButtons('itemShowButtons', { item });
-    let imageUrl = getImagePath(item.image);
+    let imageUrl = getImagePath(item.image || '');
 
     const getTypeBadge = (type: string) => {
         const map: Record<string, string> = {
@@ -123,8 +123,8 @@ export default function Show() {
                     {/* Additional Images Slider */}
                     {(() => {
                         const additionalImages = item.images ?
-                            (typeof item.images === 'string' ? JSON.parse(item.images) : item.images).filter(Boolean) : [];
-                        const fullPathImages = additionalImages.map(img => getImagePath(img));
+                            ((typeof item.images === 'string' ? JSON.parse(item.images) : item.images) as string[]).filter(Boolean) : [];
+                        const fullPathImages = additionalImages.map((img: string) => getImagePath(img));
 
                         return additionalImages.length > 0 && (
                             <Card className="border border-gray-200 dark:border-gray-800 shadow-sm bg-white dark:bg-gray-900 rounded-xl">
@@ -205,7 +205,7 @@ export default function Show() {
                                         {t('Total Stock')}
                                     </div>
                                     <p className="text-2xl font-black text-orange-800 dark:text-orange-300 mt-2">
-                                        {Math.floor(item.total_quantity) || 0}
+                                        {Math.floor(item.total_quantity || 0) || 0}
                                     </p>
                                 </div>
                             </div>

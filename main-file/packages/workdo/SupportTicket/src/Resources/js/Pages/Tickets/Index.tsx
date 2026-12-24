@@ -41,6 +41,7 @@ interface Ticket {
 }
 
 interface TicketsIndexProps {
+    [key: string]: unknown;
   tickets: {
     data: Ticket[];
     links: any[];
@@ -323,8 +324,8 @@ export default function Index() {
               <PerPageSelector
                 routeName="support-tickets.index"
                 filters={{ ...filters, view: viewMode }}
-                currentPerPage={perPage}
-                onPerPageChange={handlePerPageChange}
+                defaultValue={perPage}
+                onPageChange={(value) => handlePerPageChange(value)}
               />
             </div>
           </div>
@@ -535,7 +536,7 @@ export default function Index() {
 
         <CardContent className="p-2.5 border-t bg-gray-50/30 sm:px-4 sm:py-3">
           <Pagination
-            data={tickets}
+            data={{ ...tickets, ...(tickets.meta ?? {}) }}
             routeName="support-tickets.index"
             filters={{ ...filters, per_page: perPage, view: viewMode }}
           />

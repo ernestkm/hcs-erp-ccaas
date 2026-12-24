@@ -25,6 +25,7 @@ interface Category {
 }
 
 interface CategoriesIndexProps {
+    [key: string]: unknown;
     categories: Category[];
     auth: {
         user: {
@@ -52,8 +53,7 @@ export default function Index() {
 
     const { deleteState, openDeleteDialog, closeDeleteDialog, confirmDelete } = useDeleteHandler({
         routeName: 'ticket-category.destroy',
-        defaultMessage: t('Are you sure you want to delete this category?'),
-        preserveScroll: true
+        defaultMessage: t('Are you sure you want to delete this category?')
     });
 
     const openModal = (mode: 'add' | 'edit', data: Category | null = null) => {

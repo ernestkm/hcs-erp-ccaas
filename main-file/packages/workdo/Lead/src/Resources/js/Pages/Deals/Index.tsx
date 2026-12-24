@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import KanbanBoard from '@/components/kanban-board';
+import KanbanBoard, { KanbanTask } from '@/components/kanban-board';
 import Create from './Create';
 import EditDeal from './Edit';
 import View from './View';
@@ -143,7 +143,7 @@ export default function Index() {
             color: colors[index % colors.length]
         }));
 
-        const tasksByStage: Record<string, Array<Record<string, unknown>>> = {};
+        const tasksByStage: Record<string, KanbanTask[]> = {};
         columns.forEach(col => {
             tasksByStage[col.id] = [];
         });
@@ -162,11 +162,11 @@ export default function Index() {
                 tasksByStage[stageId].push({
                     id: deal.id,
                     title: deal.name,
-                    description: deal.phone,
+                    description: deal.phone || undefined,
                     status: stageId,
-                    due_date: null,
-                    assigned_to: deal.user_deals || [],
-                    priority: null,
+                    due_date: undefined,
+                    assigned_to: undefined,
+                    priority: undefined,
                     deal: deal
                 });
             }

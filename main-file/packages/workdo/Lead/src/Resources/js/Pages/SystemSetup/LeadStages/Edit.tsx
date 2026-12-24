@@ -13,7 +13,7 @@ export default function Edit({ leadstage, onSuccess, pipelines }: EditLeadStageP
     const { t } = useTranslation();
     const { data, setData, put, processing, errors } = useForm<LeadStageFormData>({
         name: leadstage.name ?? '',
-        order: leadstage.order ?? '',
+        order: String(leadstage.order ?? ''),
         pipeline_id: leadstage.pipeline_id?.toString() || '',
     });
 

@@ -13,6 +13,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface DealReportsProps {
+    [key: string]: unknown;
     weeklyDealConversions: any[];
     dealSourcesConversion: any[];
     monthlyDeals: any[];
@@ -171,7 +172,7 @@ export default function DealReports() {
                                                 preserveScroll: true,
                                                 only: ['staffDeals'],
                                                 onSuccess: (page) => {
-                                                    setFilteredStaffDeals(page.props.staffDeals);
+                                                    setFilteredStaffDeals(page.props.staffDeals as any);
                                                 }
                                             });
                                         } else {

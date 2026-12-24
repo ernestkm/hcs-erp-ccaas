@@ -108,6 +108,8 @@ export default function Show({ ticket, workspace, settings, brandSettings, slug 
         });
     };
 
+    const [activeToolbar, setActiveToolbar] = useState<string[]>([]);
+
     const toggleToolbar = (tool: string) => {
         setActiveToolbar(prev => 
             prev.includes(tool) 

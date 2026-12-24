@@ -19,7 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import KanbanBoard from '@/components/kanban-board';
+import KanbanBoard, { KanbanTask } from '@/components/kanban-board';
 import Create from './Create';
 import EditLead from './Edit';
 import View from './View';
@@ -172,7 +172,7 @@ export default function Index() {
             color: colors[index % colors.length]
         }));
 
-        const tasksByStage: Record<string, Array<Record<string, unknown>>> = {};
+        const tasksByStage: Record<string, KanbanTask[]> = {};
         columns.forEach(col => {
             tasksByStage[col.id] = [];
         });
@@ -180,7 +180,7 @@ export default function Index() {
         const filteredLeads = leads?.data?.filter(lead => {
             let isValid = true;
             if (filters.user_id && filters.user_id !== '') {
-                isValid = isValid && lead.user_leads?.some(userLead => userLead.user.id.toString() === filters.user_id);
+                isValid = isValid && !!lead.user_leads?.some((userLead: any) => userLead.user.id.toString() === filters.user_id);
             }
             if (filters.pipeline_id && filters.pipeline_id !== '') {
                 isValid = isValid && lead.pipeline_id?.toString() === filters.pipeline_id;
@@ -198,7 +198,7 @@ export default function Index() {
                     status: stageId,
                     due_date: lead.date,
                     assigned_to: lead.user_leads?.[0]?.user || null,
-                    priority: null,
+                    priority: undefined,
                     lead: lead
                 });
             }
@@ -550,7 +550,6 @@ export default function Index() {
                             <ConvertToDeal
                                 lead={lead}
                                 deal={lead.is_converted ? { id: lead.is_converted, is_active: true } : undefined}
-                                buttonVariant="ghost"
                                 buttonClassName={lead.is_converted ? "h-8 w-8 p-0 text-gray-400 hover:text-gray-500" : "h-8 w-8 p-0 text-yellow-600 hover:text-yellow-700"}
                             />
                         )}
@@ -830,7 +829,7 @@ export default function Index() {
                 )}
                 {modalState.mode === 'edit' && modalState.data && (
                     <EditLead
-                        lead={modalState.data.lead || modalState.data}
+                        lead={(modalState.data as any).lead || modalState.data}
                         sources={modalState.data.sources || {}}
                         products={modalState.data.products || {}}
                         onSuccess={closeModal}

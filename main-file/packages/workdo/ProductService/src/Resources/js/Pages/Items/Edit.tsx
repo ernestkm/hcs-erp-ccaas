@@ -36,9 +36,26 @@ export default function Edit() {
     const { item, taxes, categories, units, warehouses } = usePage<EditItemPageProps>().props;
     const [activeTab, setActiveTab] = useState('details');
 
-    const { data, setData, put, processing, errors } = useForm<ItemFormData>({
-        ...item,
-        images: item.images ? (typeof item.images === 'string' ? JSON.parse(item.images) : item.images) : []
+    const { data, setData, put, processing, errors, transform } = useForm<ItemFormData>({
+        name: item.name,
+        sku: item.sku ?? '',
+        tax_ids: Array.isArray((item as any).tax_ids) ? (item as any).tax_ids.map((id: any) => String(id)) : [],
+        category_id: item.category_id != null ? String(item.category_id) : '',
+        description: item.description ?? '',
+        long_description: item.long_description ?? '',
+        sale_price: item.sale_price != null ? String(item.sale_price) : '',
+        purchase_price: item.purchase_price != null ? String(item.purchase_price) : '',
+        unit: item.unit_relation?.unit_name ?? (item as any).unit ?? '',
+        quantity: item.quantity != null ? String(item.quantity) : '',
+        image: item.image ?? '',
+        images: item.images ? (typeof item.images === 'string' ? JSON.parse(item.images) : item.images) : [],
+        warehouse_id: (item as any).warehouse_id != null ? String((item as any).warehouse_id) : '',
+        type: item.type ?? 'product',
+        custom_fields: item.custom_fields ?? {},
+        has_warranty: item.has_warranty ?? 0,
+        warranty_type: item.warranty_type ?? '',
+        warranty_duration: item.warranty_duration ?? '',
+        warranty_terms: item.warranty_terms ?? '',
     });
 
     // Get custom fields using useFormFields hook
@@ -86,11 +103,11 @@ export default function Edit() {
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
+        transform((data) => ({
+            ...data,
+            tax_ids: data.tax_ids && data.tax_ids.length > 0 ? data.tax_ids : []
+        }));
         put(route('product-service.items.update', item.id), {
-            transform: (data) => ({
-                ...data,
-                tax_ids: data.tax_ids && data.tax_ids.length > 0 ? data.tax_ids : []
-            }),
             onSuccess: () => {
                 // Success message will be shown via flash messages
             },
@@ -389,7 +406,7 @@ export default function Edit() {
                                                 <MediaPicker
                                                     label={t('Product Image')}
                                                     value={data.image}
-                                                    onChange={(value) => setData('image', value)}
+                                                    onChange={(value) => setData('image', Array.isArray(value) ? (value[0] || '') : value)}
                                                     placeholder={t('Select image...')}
                                                     showPreview={true}
                                                 />

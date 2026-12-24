@@ -1,9 +1,5 @@
 import { Headphones } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const supportticketCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Support Dashboard'),

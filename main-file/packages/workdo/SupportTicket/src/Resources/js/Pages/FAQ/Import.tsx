@@ -136,8 +136,8 @@ export default function Import() {
   return (
     <AuthenticatedLayout
       breadcrumbs={[
-        { label: t('Support Tickets'), href: route('support-ticket-faq.index') },
-        { label: t('FAQ'), href: route('support-ticket-faq.index') },
+        { label: t('Support Tickets'), url: route('support-ticket-faq.index') },
+        { label: t('FAQ'), url: route('support-ticket-faq.index') },
         { label: t('Import') }
       ]}
       pageTitle={t('Import FAQ')}

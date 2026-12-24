@@ -1,9 +1,5 @@
 import { FileSignature } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const contractCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Contract'),

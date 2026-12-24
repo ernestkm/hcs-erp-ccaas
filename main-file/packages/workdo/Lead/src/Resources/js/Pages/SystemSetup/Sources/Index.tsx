@@ -127,7 +127,7 @@ export default function Index() {
                                 </div>
                                 <div className="overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 max-h-[75vh] rounded-none w-full min-w-0">
                                     <DataTable
-                                        data={sources}
+                                        data={sources.data}
                                         columns={tableColumns}
                                         className="rounded-none"
                                         emptyState={

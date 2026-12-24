@@ -23,7 +23,7 @@ export default function Create({ leadId, onSuccess }: CreateTaskProps) {
         status: 'On Going',
     });
 
-    const calendarFields = useFormFields('getCalendarSyncFields', data, (field, value) => {
+    const calendarFields = useFormFields('getCalendarSyncFields', data, (field: string, value: any) => {
         setData(field as any, value);
     }, {}, 'create', t, 'Lead');
 

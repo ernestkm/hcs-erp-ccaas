@@ -1,10 +1,6 @@
 
 import { Calculator } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const accountCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Account Dashboard'),

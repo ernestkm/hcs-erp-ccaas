@@ -27,6 +27,7 @@ interface AccountType {
     description?: string;
     is_active: boolean;
     category?: { name: string };
+    is_system_type?: number;
 }
 
 interface AccountTypeModalState {
@@ -36,6 +37,7 @@ interface AccountTypeModalState {
 }
 
 interface Props {
+    [key: string]: unknown;
     accounttypes: AccountType[];
     auth: {
         user: {

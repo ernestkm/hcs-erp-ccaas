@@ -199,7 +199,7 @@ export default function Create() {
                                             id="payment_date"
                                             value={data.payment_date}
                                             onChange={(value) => {
-                                                const formattedDate = value instanceof Date ? value.toISOString().split('T')[0] : value;
+                                                const formattedDate = value || '';
                                                 setData('payment_date', formattedDate || '');
                                             }}
                                             required

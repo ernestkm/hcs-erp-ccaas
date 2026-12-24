@@ -124,7 +124,19 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   non-existent `CardBody`) brings it to **191**. Removing unused deal-show props
   and typing the form-field hook and AI callbacks brings it to **172**. Deal
   filter/form fields, kanban map keys, CTA-section errors and settings sort
-  callbacks bring it to **158**.
+  callbacks bring it to **158**. Shared-type fixes (optional
+  `PaginatedData.meta`, wizard `onSubmit`, `UserColumnProps.subText`,
+  `LineChart.dataKey`, removal of duplicate `ChartOfAccount` and the global
+  `route` declaration) plus the full Account and ProductService passes bring it
+  to **71** (Lead 45, SupportTicket 26). The final Lead pass (kanban
+  `KanbanTask[]` typing, SystemSetup `Edit*Props`/`Pipeline` interface,
+  implicit-any callbacks, `String()` coercions) and SupportTicket pass
+  (`PerPageSelector`/`RichTextEditor` prop names, pagination `meta` spreads,
+  breadcrumb `href`→`url`, `useDeleteHandler` options, `CustomPage.contents`,
+  missing `activeToolbar` state) bring the Wave 1 backlog to **0**:
+  `tsc -p tsconfig.pkg-check.json --noEmit` exits clean across Account,
+  ProductService, Lead, SupportTicket and AIAssistant. The temp
+  `tsconfig.pkg-check.json` is not committed.
 
 ## UI UX Pro Max pass (2026-12-24)
 

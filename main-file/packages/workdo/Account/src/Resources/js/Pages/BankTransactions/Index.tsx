@@ -41,6 +41,7 @@ interface BankAccount {
 }
 
 interface BankTransactionsIndexProps {
+    [key: string]: unknown;
     transactions: BankTransaction[];
     bankAccounts: BankAccount[];
     summary: {

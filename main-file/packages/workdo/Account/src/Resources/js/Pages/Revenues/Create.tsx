@@ -82,7 +82,7 @@ export default function Create({ categories, bankAccounts, chartOfAccounts, onSu
                                     id="revenue_date"
                                     value={data.revenue_date}
                                     onChange={(value) => {
-                                        const formattedDate = value instanceof Date ? value.toISOString().split('T')[0] : value;
+                                        const formattedDate = value || '';
                                         setData('revenue_date', formattedDate);
                                     }}
                                     placeholder={t('Select revenue date')}

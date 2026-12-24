@@ -20,6 +20,7 @@ interface AccountType {
     description?: string;
     is_active: boolean;
     category?: { name: string };
+    is_system_type?: number;
 }
 
 interface EditAccountTypeFormData {

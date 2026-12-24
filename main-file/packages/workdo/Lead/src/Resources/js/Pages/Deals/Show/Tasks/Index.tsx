@@ -84,7 +84,7 @@ export default function Index({ deal, onRegisterAddHandler }: TasksProps) {
             <div className="overflow-y-auto scrollbar-thin max-h-[75vh] w-full pr-1">
                 {sortedTasks.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {sortedTasks.map((task: DealTask) => {
+                        {sortedTasks.map((task) => {
                             const taskDate = task.date ? new Date(task.date) : null;
                             const today = new Date();
                             today.setHours(0, 0, 0, 0);
@@ -138,7 +138,7 @@ export default function Index({ deal, onRegisterAddHandler }: TasksProps) {
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
-                                                        onClick={() => setEditingTask(task)}
+                                                        onClick={() => setEditingTask(task as any)}
                                                         className="h-8 w-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950/20"
                                                     >
                                                         <Edit className="h-4 w-4" />

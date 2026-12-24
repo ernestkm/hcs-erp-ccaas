@@ -243,7 +243,7 @@ export default function View({ payment }: CustomerPaymentViewProps) {
                                     <div className="flex justify-between items-center text-sm text-muted-foreground">
                                         <span>{t('Total Credit Notes Applied')}</span>
                                         <span className="font-semibold text-red-600 dark:text-red-400">
-                                            - {formatCurrency(payment.credit_note_applications.reduce((sum, app) => sum + parseFloat(app.applied_amount || '0'), 0))}
+                                            - {formatCurrency(payment.credit_note_applications.reduce((sum, app) => sum + parseFloat(String(app.applied_amount || '0')), 0))}
                                         </span>
                                     </div>
                                 )}

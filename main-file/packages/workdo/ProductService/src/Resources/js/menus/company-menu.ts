@@ -1,9 +1,5 @@
 import { Layers } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const productserviceCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Product & Service'),

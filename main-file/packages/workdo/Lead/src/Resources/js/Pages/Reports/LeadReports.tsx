@@ -13,6 +13,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface LeadReportsProps {
+    [key: string]: unknown;
     weeklyConversions: any[];
     sourcesConversion: any[];
     monthlyLeads: any[];
@@ -171,7 +172,7 @@ export default function LeadReports() {
                                                 preserveScroll: true,
                                                 only: ['staffLeads'],
                                                 onSuccess: (page) => {
-                                                    setFilteredStaffLeads(page.props.staffLeads);
+                                                    setFilteredStaffLeads(page.props.staffLeads as any);
                                                 }
                                             });
                                         } else {

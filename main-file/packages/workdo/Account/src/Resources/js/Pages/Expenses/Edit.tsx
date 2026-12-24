@@ -95,7 +95,7 @@ export default function Edit({ expense, categories, bankAccounts, chartOfAccount
                                     id="expense_date"
                                     value={data.expense_date}
                                     onChange={(value) => {
-                                        const formattedDate = value instanceof Date ? value.toISOString().split('T')[0] : value;
+                                        const formattedDate = value || '';
                                         setData('expense_date', formattedDate);
                                     }}
                                     placeholder={t('Select expense date')}

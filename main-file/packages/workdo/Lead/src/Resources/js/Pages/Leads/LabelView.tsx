@@ -26,7 +26,7 @@ interface Label {
 
 export default function LabelView({ lead, onSuccess }: LabelViewProps) {
     const { t } = useTranslation();
-    const { labels } = usePage().props as { labels: Label[] };
+    const { labels } = usePage().props as unknown as { labels: Label[] };
 
     // Filter labels for current lead's pipeline only
     const pipelineLabels = labels?.filter(label => label.pipeline_id === lead.pipeline_id) || [];
@@ -34,7 +34,7 @@ export default function LabelView({ lead, onSuccess }: LabelViewProps) {
         const selected: { [key: number]: boolean } = {};
         if (lead.labels) {
             const labelIds = lead.labels.split(',').map(Number).filter(Boolean);
-            labelIds.forEach(id => {
+            labelIds.forEach((id: number) => {
                 selected[id] = true;
             });
         }

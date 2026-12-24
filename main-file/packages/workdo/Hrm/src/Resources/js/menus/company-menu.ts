@@ -1,10 +1,6 @@
 
 import { UserCog } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const hrmCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('HRM Dashboard'),

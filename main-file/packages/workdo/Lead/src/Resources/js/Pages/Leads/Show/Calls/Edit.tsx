@@ -49,7 +49,7 @@ export default function Edit({ call, userLeads, onSuccess }: EditCallProps) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <Label htmlFor="call_type" required>{t('Call Type')}</Label>
-                        <Select value={form.call_type} onValueChange={(v) => setForm({ ...form, call_type: v })}>
+                        <Select value={form.call_type} onValueChange={(v) => setForm({ ...form, call_type: v as 'Inbound' | 'Outbound' })}>
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="Inbound">{t('Inbound')}</SelectItem>

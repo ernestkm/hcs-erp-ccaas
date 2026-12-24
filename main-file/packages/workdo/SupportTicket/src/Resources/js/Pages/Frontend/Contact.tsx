@@ -85,7 +85,7 @@ export default function Contact({ settings, brandSettings, titleSections, contac
         if (e.target.files) {
             const files = Array.from(e.target.files);
             setSelectedFiles(files);
-            setData('attachments', files);
+            setData('attachments', files as any);
         }
     };
 

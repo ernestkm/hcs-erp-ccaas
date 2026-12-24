@@ -1,5 +1,11 @@
 import { PaginatedData, ModalState, AuthContext, CreateProps, EditProps } from '@/types/common';
 
+export interface ChartOfAccount {
+    id: number;
+    account_code: string;
+    account_name: string;
+}
+
 export interface RevenueCategories {
     id: number;
     category_name: any;
@@ -23,7 +29,9 @@ export interface CreateRevenueCategoriesProps extends CreateProps {
     chartofaccounts: any[];
 }
 
-export interface EditRevenueCategoriesProps extends EditProps<RevenueCategories> {
+export interface EditRevenueCategoriesProps {
+    revenuecategories: RevenueCategories;
+    onSuccess: () => void;
     chartofaccounts: any[];
 }
 

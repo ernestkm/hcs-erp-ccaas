@@ -203,8 +203,8 @@ export default function Index({ contacts }: ContactIndexProps) {
                             <PerPageSelector
                                 routeName="support-ticket-contact.index"
                                 filters={filters}
-                                currentPerPage={perPage}
-                                onPerPageChange={handlePerPageChange}
+                                defaultValue={perPage}
+                                onPageChange={(value) => handlePerPageChange(value)}
                             />
                         </div>
                     </div>
@@ -234,7 +234,7 @@ export default function Index({ contacts }: ContactIndexProps) {
 
                 <CardContent className="p-2.5 border-t bg-gray-50/30 sm:px-4 sm:py-3">
                     <Pagination
-                        data={contacts || { data: [], links: [], meta: {} }}
+                        data={{ ...(contacts ?? { data: [], links: [], meta: {} }), ...(contacts?.meta ?? {}) }}
                         routeName="support-ticket-contact.index"
                         filters={{ ...filters, per_page: perPage }}
                     />

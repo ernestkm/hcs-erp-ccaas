@@ -34,6 +34,7 @@ interface DebitNoteItem {
 }
 
 interface CreateProps {
+    [key: string]: unknown;
     vendors: Array<{id: number; name: string}>;
     products: Product[];
 }

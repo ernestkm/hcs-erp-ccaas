@@ -1,4 +1,9 @@
-import { PaginatedData, ModalState, AuthContext, CreateProps, EditProps } from '@/types/common';
+import { PaginatedData, ModalState, AuthContext, CreateProps } from '@/types/common';
+
+export interface Pipeline {
+    id: number;
+    name: string;
+}
 
 export interface DealStage {
     id: number;
@@ -20,7 +25,9 @@ export interface CreateDealStageProps extends CreateProps {
     defaultPipelineId?: number;
 }
 
-export interface EditDealStageProps extends EditProps<DealStage> {
+export interface EditDealStageProps {
+    dealstage: DealStage;
+    onSuccess: () => void;
     pipelines: any[];
 }
 

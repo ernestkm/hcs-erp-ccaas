@@ -18,6 +18,7 @@ import ConvertToDeal from './ConvertToDeal';
 import { Lead } from '../types';
 
 interface ShowLeadProps {
+    [key: string]: unknown;
     lead: Lead;
     deal?: {
         id: number;

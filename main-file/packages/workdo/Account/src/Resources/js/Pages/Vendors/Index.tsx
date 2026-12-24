@@ -35,7 +35,8 @@ export default function Index() {
     const [filters, setFilters] = useState<VendorFilters>({
         company_name: urlParams.get('company_name') || '',
         vendor_code: urlParams.get('vendor_code') || '',
-        tax_number: urlParams.get('tax_number') || ''
+        tax_number: urlParams.get('tax_number') || '',
+        contact_person_name: urlParams.get('contact_person_name') || ''
     });
 
     const [perPage] = useState(urlParams.get('per_page') || '10');
@@ -84,7 +85,7 @@ export default function Index() {
     };
 
     const clearFilters = () => {
-        setFilters({ company_name: '', vendor_code: '', tax_number: '' });
+        setFilters({ company_name: '', vendor_code: '', tax_number: '', contact_person_name: '' });
         router.get(route('account.vendors.index'), { per_page: perPage, view: viewMode });
     };
 
@@ -340,7 +341,7 @@ export default function Index() {
                         <div className="overflow-auto max-h-[70vh] p-3 sm:p-6">
                             {vendors.data.length > 0 ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
-                                    {vendors.data.map((vendor) => {
+                                    {vendors.data.map((vendor: Vendor) => {
                                         const isDisabled = vendor.user?.is_disable === 1;
                                         return (
                                             <Card key={vendor.id} className="p-0 flex flex-col hover:shadow-lg transition-all duration-200 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
@@ -349,19 +350,19 @@ export default function Index() {
                                                     <div className="flex items-start justify-between gap-3">
                                                         <div className="flex items-center gap-3">
                                                             <div className="w-9 h-9 rounded-lg overflow-hidden border border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
-                                                                {vendor.user.avatar ? (
+                                                                {vendor.user?.avatar ? (
                                                                     <img
-                                                                        src={getImagePath(vendor.user.avatar)}
-                                                                        alt={vendor.user.name}
+                                                                        src={getImagePath(vendor.user?.avatar)}
+                                                                        alt={vendor.user?.name || ''}
                                                                         className="w-full h-full object-cover"
                                                                     />
                                                                 ) : (
-                                                                    <GenerateAvatar name={vendor.user.name} />
+                                                                    <GenerateAvatar name={vendor.user?.name || ''} />
                                                                 )}
                                                             </div>
                                                             <div className="flex flex-col text-start">
                                                                 <span className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
-                                                                    {vendor.user.name}
+                                                                    {vendor.user?.name || ''}
                                                                 </span>
                                                                 <span className="text-xs text-muted-foreground">
                                                                     {vendor.company_name || '-'}

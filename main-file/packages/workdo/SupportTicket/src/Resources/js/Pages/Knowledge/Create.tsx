@@ -74,7 +74,7 @@ export default function Create({ categories, onSuccess }: CreateKnowledgeProps) 
           <Label htmlFor="description" required>{t('Description')}</Label>
           <div className="mt-2">
             <RichTextEditor
-              value={data.description}
+              content={data.description}
               onChange={(value) => setData('description', value)}
               placeholder={t('Enter knowledge base description')}
             />

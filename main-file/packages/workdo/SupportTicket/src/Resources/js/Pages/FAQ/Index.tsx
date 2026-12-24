@@ -30,6 +30,7 @@ interface FAQ {
 }
 
 interface Props {
+    [key: string]: unknown;
   faqs: {
     data: FAQ[];
     links: any;
@@ -387,7 +388,7 @@ export default function Index() {
             {faqs.data.length > 0 && (
               <CardContent className="p-2.5 border-t bg-gray-50/30 sm:px-6 sm:py-3">
                 <Pagination
-                  data={faqs || { data: [], links: [], meta: {} }}
+                  data={{ ...(faqs ?? { data: [], links: [], meta: {} }), ...(faqs?.meta ?? {}) }}
                   routeName="support-ticket-faq.index"
                   filters={{ ...filters, per_page: perPage, sort: sortField, direction: sortDirection }}
                 />

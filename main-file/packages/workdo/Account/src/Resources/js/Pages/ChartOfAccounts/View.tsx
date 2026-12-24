@@ -19,7 +19,7 @@ export default function View({ chartofaccount }: ViewProps) {
                     </div>
                     <div>
                         <DialogTitle className="text-xl font-semibold">{t('ChartOfAccount Details')}</DialogTitle>
-                        <p className="text-sm text-muted-foreground">{chartofaccount.name}</p>
+                        <p className="text-sm text-muted-foreground">{chartofaccount.account_name}</p>
                     </div>
                 </div>
             </DialogHeader>

@@ -4,6 +4,7 @@ export interface Customer {
     id: number;
     name: string;
     email: string;
+    avatar?: string;
 }
 
 export interface BankAccount {
@@ -90,6 +91,7 @@ export type PaginatedCustomerPayments = PaginatedData<CustomerPayment>;
 export type CustomerPaymentModalState = ModalState<CustomerPayment>;
 
 export interface CustomerPaymentsIndexProps {
+    [key: string]: unknown;
     payments: PaginatedCustomerPayments;
     customers: Customer[];
     bankAccounts: BankAccount[];

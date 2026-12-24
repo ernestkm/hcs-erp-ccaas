@@ -1,10 +1,6 @@
 
 import { Contact } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const leadCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('CRM Dashboard'),

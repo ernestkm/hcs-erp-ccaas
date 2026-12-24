@@ -42,6 +42,7 @@ interface SupportTicketLayoutProps {
 }
 
 interface PageProps {
+    [key: string]: any;
     auth?: {
         user?: {
             id: number;

@@ -8,10 +8,24 @@ import { useTranslation } from 'react-i18next';
 import { usePage } from '@inertiajs/react';
 import { formatCurrency } from '@/utils/helpers';
 
+interface ProductTax {
+    id: number;
+    tax_name: string;
+    rate: number;
+}
+
+interface ProductItem {
+    id: number;
+    name: string;
+    sale_price?: string | number;
+    description?: string;
+    taxes?: ProductTax[];
+}
+
 export const createProductServiceField = (data: any, setData: any, errors: any, mode: string = 'create') => {
     const { t } = useTranslation();
     const { props } = usePage();
-    const [products, setProducts] = useState([]);
+    const [products, setProducts] = useState<ProductItem[]>([]);
     const [loading, setLoading] = useState(true);
 
     const fetchProducts = async () => {
@@ -70,9 +84,9 @@ export const createProductServiceField = (data: any, setData: any, errors: any, 
                     </SelectContent>
                 </Select>
                 
-                {selectedProduct?.taxes?.length > 0 && (
+                {(selectedProduct?.taxes?.length ?? 0) > 0 && (
                     <div className="flex flex-wrap gap-1 mt-2">
-                        {selectedProduct.taxes.map((tax, index) => (
+                        {selectedProduct!.taxes!.map((tax: ProductTax, index: number) => (
                             <Badge 
                                 key={tax.id} 
                                 variant="secondary" 

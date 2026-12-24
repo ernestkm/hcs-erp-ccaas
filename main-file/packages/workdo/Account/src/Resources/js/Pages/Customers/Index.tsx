@@ -64,7 +64,8 @@ export default function Index() {
     const [filters, setFilters] = useState<CustomerFilters>({
         company_name: urlParams.get('company_name') || '',
         customer_code: urlParams.get('customer_code') || '',
-        tax_number: urlParams.get('tax_number') || ''
+        tax_number: urlParams.get('tax_number') || '',
+        status: urlParams.get('status') || ''
     });
 
     const [perPage] = useState(urlParams.get('per_page') || '10');
@@ -117,7 +118,7 @@ export default function Index() {
     };
 
     const clearFilters = () => {
-        setFilters({ company_name: '', customer_code: '', tax_number: '' });
+        setFilters({ company_name: '', customer_code: '', tax_number: '', status: '' });
         router.get(route('account.customers.index'), { per_page: perPage, view: viewMode });
     };
 
@@ -389,7 +390,7 @@ export default function Index() {
                         <div className="overflow-auto max-h-[70vh] p-3 sm:p-6">
                             {customers.data.length > 0 ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
-                                    {customers.data.map((customer) => {
+                                    {customers.data.map((customer: Customer) => {
                                         const isDisabled = customer.user?.is_disable === 1;
                                         return (
                                             <Card key={customer.id} className="p-0 flex flex-col hover:shadow-lg transition-all duration-200 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
@@ -398,19 +399,19 @@ export default function Index() {
                                                     <div className="flex items-start justify-between gap-3">
                                                         <div className="flex items-center gap-3">
                                                             <div className="w-9 h-9 rounded-lg overflow-hidden border border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
-                                                                {customer.user.avatar ? (
+                                                                {customer.user?.avatar ? (
                                                                     <img
-                                                                        src={getImagePath(customer.user.avatar)}
-                                                                        alt={customer.user.name}
+                                                                        src={getImagePath(customer.user?.avatar)}
+                                                                        alt={customer.user?.name || ''}
                                                                         className="w-full h-full object-cover"
                                                                     />
                                                                 ) : (
-                                                                    <GenerateAvatar name={customer.user.name} />
+                                                                    <GenerateAvatar name={customer.user?.name || ''} />
                                                                 )}
                                                             </div>
                                                             <div className="flex flex-col text-start">
                                                                 <span className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
-                                                                    {customer.user.name}
+                                                                    {customer.user?.name || ''}
                                                                 </span>
                                                                 <span className="text-xs text-muted-foreground">
                                                                     {customer.company_name || '-'}

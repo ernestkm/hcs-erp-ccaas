@@ -1,10 +1,6 @@
 
 import { Users } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const recruitmentCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Recruitment Dashboard'),

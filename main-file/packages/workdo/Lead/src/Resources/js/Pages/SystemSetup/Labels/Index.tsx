@@ -45,7 +45,7 @@ export default function Index() {
     };
 
     // Filter labels by active pipeline
-    const filteredLabels = labels.filter((label: Label) => label.pipeline_id === activePipeline);
+    const filteredLabels = labels.data.filter((label: Label) => label.pipeline_id === activePipeline);
 
     const tableColumns = [
         {
@@ -145,7 +145,7 @@ export default function Index() {
                                 {pipelines.length > 0 && (
                                     <div className="flex flex-wrap gap-1 border-b border-border mb-6">
                                         {pipelines.map((pipeline: any) => {
-                                            const count = labels.filter((l: Label) => l.pipeline_id === pipeline.id).length;
+                                            const count = labels.data.filter((l: Label) => l.pipeline_id === pipeline.id).length;
                                             return (
                                                 <button
                                                     key={pipeline.id}

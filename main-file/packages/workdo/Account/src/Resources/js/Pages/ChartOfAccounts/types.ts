@@ -7,11 +7,6 @@ export interface AccountType {
 
 export interface ChartOfAccount {
     id: number;
-    name: string;
-}
-
-export interface ChartOfAccount {
-    id: number;
     account_code: string;
     account_name: string;
     normal_balance: string;

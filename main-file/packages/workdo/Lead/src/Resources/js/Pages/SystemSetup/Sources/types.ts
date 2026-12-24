@@ -1,4 +1,4 @@
-import { PaginatedData, ModalState, AuthContext, CreateProps, EditProps } from '@/types/common';
+import { PaginatedData, ModalState, AuthContext, CreateProps } from '@/types/common';
 
 export interface Source {
     id: number;
@@ -13,7 +13,9 @@ export interface SourceFormData {
 export interface CreateSourceProps extends CreateProps {
 }
 
-export interface EditSourceProps extends EditProps<Source> {
+export interface EditSourceProps {
+    source: Source;
+    onSuccess: () => void;
 }
 
 export type PaginatedSources = PaginatedData<Source>;

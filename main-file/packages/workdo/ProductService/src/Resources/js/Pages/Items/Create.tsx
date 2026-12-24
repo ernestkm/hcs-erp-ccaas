@@ -37,7 +37,7 @@ export default function Create() {
     const { taxes, categories, units, warehouses } = usePage<CreateItemPageProps>().props;
     const [activeTab, setActiveTab] = useState('details');
 
-    const { data, setData, post, processing, errors } = useForm<ItemFormData>({
+    const { data, setData, post, processing, errors, transform } = useForm<ItemFormData>({
         name: '',
         sku: '',
         tax_ids: [],
@@ -112,16 +112,15 @@ export default function Create() {
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        post(route('product-service.items.store'), {
-            transform: (data) => {
-                if (data.type === 'service') {
-                    const { quantity, warehouse_id, ...serviceData } = data;
-                    return serviceData;
-                }
-
-                return data;
+        transform((data) => {
+            if (data.type === 'service') {
+                const { quantity, warehouse_id, ...serviceData } = data;
+                return serviceData;
             }
+
+            return data;
         });
+        post(route('product-service.items.store'));
     };
 
     const steps = [
@@ -443,7 +442,7 @@ export default function Create() {
                                                 <MediaPicker
                                                     label={t('Product Image')}
                                                     value={data.image}
-                                                    onChange={(value) => setData('image', value)}
+                                                    onChange={(value) => setData('image', Array.isArray(value) ? (value[0] || '') : value)}
                                                     placeholder={t('Select image...')}
                                                     showPreview={true}
                                                 />

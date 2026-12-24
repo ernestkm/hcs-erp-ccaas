@@ -25,6 +25,7 @@ interface QuickLink {
 }
 
 interface QuickLinksProps {
+    [key: string]: unknown;
     quickLinks: QuickLink[];
     auth: any;
 }

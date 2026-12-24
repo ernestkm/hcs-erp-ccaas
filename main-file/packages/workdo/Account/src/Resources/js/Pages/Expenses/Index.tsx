@@ -33,10 +33,15 @@ interface Expense {
     category: { id: number; category_name: string };
     bank_account: { id: number; account_name: string };
     chart_of_account?: { id: number; account_code: string; account_name: string };
+    category_id: number;
+    bank_account_id: number;
+    chart_of_account_id: number | null;
     amount: string;
+    description: string;
     reference_number: string;
     status: 'draft' | 'approved' | 'posted';
     approved_by: { id: number; name: string, email: string, avatar: string } | null;
+    creator?: { id: number; name: string };
     created_at: string;
 }
 
@@ -64,8 +69,15 @@ interface ExpenseFilters {
 }
 
 interface ExpenseIndexProps {
+    [key: string]: unknown;
     expenses: {
         data: Expense[];
+        current_page: number;
+        last_page: number;
+        per_page: number;
+        total: number;
+        from: number;
+        to: number;
         meta?: any;
     };
     categories: Category[];
@@ -541,7 +553,7 @@ export default function Index() {
 
                 <CardContent className="p-2.5 sm:px-4 sm:py-3 border-t bg-gray-50/30 dark:bg-gray-900/20">
                     <Pagination
-                        data={expenses}
+                        data={{ ...expenses, ...expenses.meta }}
                         routeName="account.expenses.index"
                         filters={{ ...filters, per_page: perPage }}
                     />
@@ -572,7 +584,7 @@ export default function Index() {
             </Dialog>
 
             <Dialog open={!!viewingItem} onOpenChange={() => setViewingItem(null)}>
-                {viewingItem && <View expense={viewingItem} />}
+                {viewingItem && <View expense={viewingItem as any} />}
             </Dialog>
 
             <ConfirmationDialog

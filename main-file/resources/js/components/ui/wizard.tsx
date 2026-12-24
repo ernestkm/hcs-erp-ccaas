@@ -17,7 +17,7 @@ interface WizardProps {
     activeStep: string;
     onStepChange: (stepId: string) => void;
     submitButtonText?: string;
-    onSubmit?: () => void;
+    onSubmit?: (event?: any) => void;
     isSubmitting?: boolean;
 }
 

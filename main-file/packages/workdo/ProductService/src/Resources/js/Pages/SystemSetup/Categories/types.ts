@@ -14,7 +14,10 @@ export interface ItemCategoryFormData {
 
 export interface CreateItemCategoryProps extends CreateProps {}
 
-export interface EditItemCategoryProps extends EditProps<ItemCategory> {}
+export interface EditItemCategoryProps {
+    category: ItemCategory;
+    onSuccess: () => void;
+}
 
 
 

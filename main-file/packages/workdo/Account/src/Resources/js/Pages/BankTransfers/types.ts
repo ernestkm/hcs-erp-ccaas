@@ -36,6 +36,7 @@ export interface BankTransferModalState {
 }
 
 export interface BankTransfersIndexProps {
+    [key: string]: unknown;
     banktransfers: BankTransfer[];
     bankaccounts: BankAccount[];
     summary: {

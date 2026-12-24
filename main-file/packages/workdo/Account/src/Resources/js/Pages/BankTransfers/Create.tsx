@@ -20,7 +20,7 @@ interface CreateProps {
 
 export default function Create({ onSuccess }: CreateProps) {
     const { t } = useTranslation();
-    const { bankaccounts } = usePage().props as { bankaccounts: BankAccount[] };
+    const { bankaccounts } = usePage().props as unknown as { bankaccounts: BankAccount[] };
 
     const { data, setData, post, processing, errors, reset } = useForm({
         transfer_date: new Date().toISOString().split('T')[0],

@@ -5,7 +5,7 @@ import { useBrand } from '@/contexts/brand-context';
 
 interface LineChartProps {
   data: any[];
-  dataKey: string;
+  dataKey?: string;
   xAxisKey: string;
   color?: string;
   type?: 'monotone' | 'linear' | 'step' | 'stepBefore' | 'stepAfter';
@@ -26,7 +26,7 @@ interface LineChartProps {
 
 export const LineChart: React.FC<LineChartProps> = ({
   data,
-  dataKey,
+  dataKey = 'value',
   xAxisKey,
   color = '#3b82f6',
   type = 'monotone',

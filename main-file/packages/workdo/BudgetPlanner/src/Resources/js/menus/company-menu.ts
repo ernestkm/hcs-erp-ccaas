@@ -1,10 +1,6 @@
 
 import { DollarSign } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const budgetplannerCompanyMenu = (t: (key: string) => string) => [
     {
         title: t('Budget Planner'),

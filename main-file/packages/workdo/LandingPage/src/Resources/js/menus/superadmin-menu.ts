@@ -1,9 +1,5 @@
 import { Layout } from 'lucide-react';
 
-declare global {
-    function route(name: string): string;
-}
-
 export const cmsSuperAdminMenu = (t: (key: string) => string) => ({
     title: t('CMS'),
     href: route('landing-page.index'),

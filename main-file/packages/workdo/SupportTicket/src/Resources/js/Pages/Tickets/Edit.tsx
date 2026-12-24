@@ -13,6 +13,7 @@ import { Upload, X, Download } from 'lucide-react';
 import { Ticket, TicketCategory } from './types';
 
 interface EditTicketProps {
+    [key: string]: unknown;
   ticket: Ticket & {
     attachments?: Array<{ name: string; path: string }>;
   };
@@ -95,7 +96,7 @@ export default function Edit() {
         ...prev,
         user_id: user.id,
         name: user.name,
-        email: user.email || prev.email
+        email: (user as any).email || prev.email
       }));
     }
   };

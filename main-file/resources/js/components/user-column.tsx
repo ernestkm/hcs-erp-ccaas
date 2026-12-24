@@ -3,6 +3,7 @@ import GenerateAvatar from '@/components/generate-avatar';
 import { getImagePath } from '@/utils/helpers';
 
 interface UserColumnProps {
+    subText?: string | undefined;
     user?: {
         name?: string | undefined;
         email?: string | undefined;

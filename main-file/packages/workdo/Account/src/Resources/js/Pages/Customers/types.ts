@@ -32,6 +32,7 @@ export interface Customer {
     name: string;
     avatar?: string;
     email?: string;
+    is_disable?: number;
   };
   creator?: {
     id: number;
