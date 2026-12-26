@@ -138,6 +138,37 @@ Each module: spec → tests → UI rebuild → backend cleanup → review.
   ProductService, Lead, SupportTicket and AIAssistant. The temp
   `tsconfig.pkg-check.json` is not committed.
 
+### Full-module backlog measurement (2026-12-26)
+
+With `tsconfig.pkg-check.json` extended to every package (still untracked),
+the remaining package-TSX backlog is **1134 errors across 17 modules**.
+Wave 1 modules contribute 0. Breakdown:
+
+| Module | Errors |
+| --- | --- |
+| Recruitment | 412 |
+| Hrm | 255 |
+| Taskly | 123 |
+| LandingPage | 68 |
+| Goal | 55 |
+| Training | 53 |
+| Pos | 37 |
+| Contract | 30 |
+| DoubleEntry | 29 |
+| ZoomMeeting | 19 |
+| Performance | 15 |
+| BudgetPlanner | 15 |
+| FormBuilder | 11 |
+| Quotation | 5 |
+| Timesheet | 3 |
+| PayTab | 3 |
+| Easebuzz | 1 |
+
+Dominant error codes: TS2339 (393, missing props), TS2345 (161), TS7006
+(145, implicit anys), TS2322 (95), TS2344 (67), TS2551 (42, wrong imports).
+Wave 2 order: Recruitment → Hrm → Taskly, applying the same Wave 1 patterns
+(optional chaining + fallbacks, explicit prop interfaces, form-data casts).
+
 ## UI UX Pro Max pass (2026-12-24)
 
 - Installed/synced the `ui-ux-pro-max` skill to `/root/.agents/skills/ui-ux-pro-max`
@@ -217,6 +248,7 @@ php artisan route:find-duplicates
 | 2026-12-23 | HCS wordmark/favicon in storage media, sticky translucent header, sidebar fallback + search label | same | same backup (media + shell files + `public/build`) |
 | 2026-12-23 | Shared UI primitives (button/card/input/table) and branded fallback dashboard | same | same backup (source files + `public/build`) |
 | 2026-12-24 | UI UX Pro Max pass: CSS tokens/base, shared primitives, data-table, pagination, cookie consent, layout/sidebar/nav, dashboard | same | `/root/erpdeploy-backup/20261224-120737` |
+| 2026-12-26 | Wave 1 TypeScript fixes (125 files, backlog 601→0) + SupportTicket resource routes restricted to implemented controller actions (`325ec60`) | same | `/root/erpdeploy-backup/20261224-163241` (`wave1ts-files.tgz`) |
 
 The deploy copied the changed files, rebuilt assets on the server (`npm run build`), cleared the app/config cache, and updated `APP_NAME` in the deployed `.env`. It was not a git commit or push.
 
