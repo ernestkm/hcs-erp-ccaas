@@ -52,9 +52,9 @@ Route::group(['middleware' => ['web', 'auth', 'verified', 'PlanModuleCheck:Suppo
         Route::delete('/{category}', [KnowledgebaseCategoryController::class, 'destroy'])->name('destroy');
     });
     
-    Route::resource('support-ticket-faq', FaqController::class);
-    Route::resource('support-ticket-knowledge', KnowledgeController::class);
-    Route::resource('support-ticket-contact', ContactController::class)->except(['show']);
+    Route::resource('support-ticket-faq', FaqController::class)->except(['create', 'show', 'edit']);
+    Route::resource('support-ticket-knowledge', KnowledgeController::class)->except(['create', 'show', 'edit']);
+    Route::resource('support-ticket-contact', ContactController::class)->except(['show', 'create', 'edit']);
     Route::get('support-ticket-contact/{contact}/show', [ContactController::class, 'show'])->name('support-ticket-contact.show');
                                                                                 
     Route::get('/dashboard/support-ticket', [DashboardController::class, 'index'])->name('dashboard.support-tickets');
